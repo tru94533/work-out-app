@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4-Week Dumbbell Hypertrophy Workspace</title>
+  <script src="assets/profile-store.js"></script>
+  <script src="assets/program-calendar.js"></script>
+  <script>
+    function hasCompletedIntakeProfile() {
+      try {
+        const activeProfile = ProfileStore.getActiveProfile();
+        if (!activeProfile) return false;
+        const storageKey = ProfileStore.getIntakeStorageKey(activeProfile.id);
+        const savedProfile = localStorage.getItem(storageKey);
+        if (!savedProfile) return false;
+        const profile = JSON.parse(savedProfile);
+        if (!ProgramCalendar.isBaselineComplete(profile)) return false;
+        if (ProgramCalendar.ensureStartDate(profile)) {
+          localStorage.setItem(storageKey, JSON.stringify(profile));
+        }
+        return true;
+      } catch (e) {
+        console.warn("Could not validate intake profile from localStorage", e);
+        return false;
+      }
+    }
+
+    if (!hasCompletedIntakeProfile()) {
+      window.location.replace("intake.html");
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            panel: '#18181f',
+            borderDark: '#272732',
+            accentRed: '#f43f5e',
+            accentAmber: '#f59e0b',
+            accentEmerald: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styling/styles.css" />
+  <link rel="stylesheet" href="styling/progress-bar.css" />
+  <link rel="stylesheet" href="src/header/header.css" />
+</head>
+<body class="workout-page">
+
+  <!-- Top Header & Sticky Rest Timer Bar -->
+  <div id="appHeader"></div>
+  <script src="src/header/header.js"></script>
+
+  <!-- Main Workspace Container -->
+  <main class="workspace-main">
+    <div id="dayDataError" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200" role="alert"></div>
+
+    <!-- Week Selector & Progression Directive Banner -->
+    <section class="week-navigation-panel">
+      <div class="week-heading-row">
+        <div>
+          <span class="schedule-label">Training Block Week</span>
+          <div id="weekTabs" class="week-tabs-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="day-log-actions">
+          <button onclick="resetDayLogs()" class="reset-day-button">
+            Reset Current Day Logs
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Week Directive -->
+      <div id="weekDirectiveBanner" class="week-directive-banner">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Abs Placement & Arm/Leg Volume Strategy Banner -->
+      <div class="abs-placement-banner">
+        <div class="abs-placement-icon">
+          ABS
+        </div>
+        <div class="abs-placement-copy">
+          <div class="abs-placement-heading">
+            Why Abs Are Placed at the End of Monday &amp; Thursday (Upper Days)
+          </div>
+          <p class="body-copy">
+            Training abs after Monday and Thursday upper-body work gives your core <strong class="text-white">2x weekly direct hypertrophy stimulus with 72 hours of recovery</strong>—without pre-fatiguing your spinal stabilizers right before Tuesday and Friday squats, split squats, and RDLs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-to-Day Navigation Tabs -->
+    <section class="space-y-2">
+      <div class="schedule-heading-row">
+        <span id="weeklyScheduleLabel" class="schedule-label">Weekly Schedule</span>
+        <span id="desktopProgressText" class="session-progress-summary">Session Completion: 0%</span>
+      </div>
+      <div id="dayTabs" class="day-tabs-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Active Day Header & Overview -->
+    <section id="dayHeaderCard" class="day-overview-panel">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Step-by-Step Exercise Workspace -->
+    <section id="stepsContainer" class="space-y-5">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Dedicated Running & Conditioning Section -->
+    <section id="runningConditioningSection" class="conditioning-section">
+      <div class="conditioning-section-header">
+        <div class="space-y-1.5">
+          <div class="badge-row">
+            <span class="conditioning-badge-primary">
+              CARDIO &amp; WORK CAPACITY
+            </span>
+            <span class="conditioning-badge-guardrail">
+              Hypertrophy-Safe Guardrail
+            </span>
+          </div>
+          <h2 class="conditioning-title">
+            Should You Run While Chasing Hypertrophy on 10–35 lb Dumbbells?
+          </h2>
+          <p class="conditioning-intro">
+            <strong class="text-white">Yes—keep it concise, moderate in volume and intensity, and low-stakes.</strong> Short, easy-to-moderate runs build aerobic work capacity and blood flow without digging a deep recovery hole or burning through excess calories needed for muscle growth. Because your top dumbbell pair is <strong class="text-white">35 lbs</strong> and you train legs on <strong class="text-white">Tuesday &amp; Friday</strong>, aggressive distance or hard intervals will compete with leg recovery and add unnecessary fatigue.
+          </p>
+        </div>
+
+        <div class="running-interference-card">
+          <div class="interference-heading">
+            ⚠ Lower-Body Interference Warning
+          </div>
+          <p class="interference-copy">
+            Avoid <strong class="text-white">hard, fast, or high-impact running</strong> the day before or day after Tuesday and Friday leg sessions. Easy, conversational Saturday conditioning is fine, whereas sprints or tempo runs on adjacent days blunt lower-body strength and recovery.
+          </p>
+        </div>
+      </div>
+
+      <!-- Day-by-Day Running Fit Cards -->
+      <div class="conditioning-cards-grid">
+        <div class="conditioning-day-card-primary">
+          <div class="conditioning-day-heading">
+            <span class="conditioning-day-type-primary">Saturday • Primary Window</span>
+            <span class="run-slot-primary">Best Fit</span>
+          </div>
+          <h3 class="conditioning-day-title">Easy Aerobic Conditioning (20–30 min)</h3>
+          <p class="conditioning-day-copy">
+            Sits cleanly after Friday Lower Body B (kept strictly easy/low-impact) and gives you a full recovery day Sunday before Monday Upper Body A. Keep effort conversational—never a hard tempo or sprint grind.
+          </p>
+        </div>
+
+        <div class="condition-day-card-optional">
+          <div class="conditioning-day-heading">
+            <span class="condition-day-type-optional">Wednesday • Light / Easy Option</span>
+            <span class="run-slot-optional">Optional Light</span>
+          </div>
+          <h3 class="conditioning-day-title">Short Easy Jog or Brisk Walk (15–20 min)</h3>
+          <p class="conditioning-day-copy">
+            Only use Wednesday if legs feel fresh and outer elbows are quiet. Keep pace strictly easy/conversational so Tuesday quads/hamstrings and Thursday upper work stay unaffected.
+          </p>
+        </div>
+
+        <div class="conditioning-day-card-rest">
+          <div class="conditioning-day-heading">
+            <span class="conditioning-day-type-rest">Sunday • True Rest / Walk</span>
+            <span class="run-slot-rest">Recovery First</span>
+          </div>
+          <h3 class="conditioning-day-title">True Rest or Optional Light Walk</h3>
+          <p class="conditioning-day-copy">
+            Prioritize full nervous-system, joint, and tendon recovery ahead of Monday Upper Body A + Abs. Swap a run for a relaxed 15–25 minute walk whenever recovery feels behind.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Running & Conditioning Day Planner -->
+      <div class="conditioning-planner">
+        <div class="planner-header">
+          <div>
+            <h3 class="planner-title">Interactive Conditioning Day Planner</h3>
+            <p class="planner-description">Pick a day, choose a pace/effort preset, and save custom run/conditioning notes per week.</p>
+          </div>
+          <span id="runPlanSavedBadge" class="run-plan-saved-badge">
+            Synced to Active Week
+          </span>
+        </div>
+
+        <!-- Day Selector Buttons Inside Running Section -->
+        <div id="runDaySelector" class="run-day-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Pace / Effort Preset Buttons -->
+        <div class="space-y-2">
+          <span class="preset-label">Pace &amp; Effort Presets</span>
+          <div id="runPresetButtons" class="run-preset-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Selected Day Guidance & Interactive Notes -->
+        <div class="notes-layout">
+          <div id="runDayGuidanceBox" class="run-day-guidance">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="run-notes-panel">
+            <div class="notes-panel-heading">
+              <label for="runNotesTextarea" class="notes-label">
+                Conditioning &amp; Pace Notes
+              </label>
+              <span class="autosave-note">Auto-Saved</span>
+            </div>
+            <textarea
+              id="runNotesTextarea"
+              rows="3"
+              oninput="updateRunNotes(this.value)"
+              placeholder="Log target minutes, conversational/easy pace cues, route notes, or how legs and elbows felt..."
+              class="conditioning-notes"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-container hidden">
+    <span class="toast-indicator"></span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <script src="src/data/loader.js"></script>
+  <script src="scripts/interactive-handlers.js"></script>
+  <script src="assets/graphics.js"></script>
+  <script src="src/shared/constants/running.js"></script>
+  <script>
+    // =========================================================================
+    // DATA MODEL: 4-Week Schedule, Days, Step-by-Step Cues, Muscle Highlights
+    // =========================================================================
+
+    const DUMBBELL_WEIGHTS = [10, 15, 20, 25, 30, 35];
+    const PROGRESSION_SUGGESTION_VERSION = 3;
+
+    const WEEKS = [
+      {
+        id: 1,
+        label: "Week 1",
+        focus: "Tempo Calibration & Expanded Volume",
+        directive: "Establish crisp control across the expanded arm, leg, and ab volume. Use a strict 3-second eccentric and 1-second bottom pause on every compound and isolation lift, stopping 1–2 reps shy of technical failure.",
+        repModifier: "Base Rep Range • 3s Eccentric • 1–2 RIR"
+      },
+      {
+        id: 2,
+        label: "Week 2",
+        focus: "Rep Density & 1.5-Rep Overload",
+        directive: "Hold your Week 1 dumbbell pairs (10–35 lbs) and add +1 to 2 clean reps per set, or add a bottom 1.5-rep pulse on goblet/front squats and RDLs where 35 lb pairs already feel light.",
+        repModifier: "+1–2 Reps / Set or 1.5-Rep Pulses • 3s Eccentric"
+      },
+      {
+        id: 3,
+        label: "Week 3",
+        focus: "+5 lb Pair Step-Up & Mechanical Drop Sets",
+        directive: "Step up +5 lbs on sets where you meet your Week 2 suggested rep target, keeping those reps with the new load. On lifts capped at 35 lb, push to 0–1 RIR with extended 2-second pauses or immediate mechanical drop sets.",
+        repModifier: "+5 lb Pair Jump or 2s Pauses at 35 lb Cap"
+      },
+      {
+        id: 4,
+        label: "Week 4",
+        focus: "Peak Hypertrophy Density & Consolidation",
+        directive: "Keep your Week 3 load and add 1 rep per set where possible, staying within the prescribed rep range. Consolidate your heaviest 10–35 lb pairs while maintaining strict neutral/angled wrist alignment and zero outer-elbow irritation.",
+        repModifier: "+1 Rep / Set at Week 3 Load • 0–1 RIR"
+      }
+    ];
+
+    let DAYS = [];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+
+    let appState = {
+      activeWeek: 1,
+      activeDay: "mon",
+      runSelectedDay: "sat",
+      runPlan: {}, // Key format: "w{week}_{day}" -> { presetId: string, notes: string }
+      walkCompleted: {}, // Key format: "w{week}_{day}" -> boolean
+      logs: {}, // Key format: "w{week}_{day}_s{stepNum}" -> { weights: [], reps: [], completed: [] }
+      progressionSuggestionVersion: PROGRESSION_SUGGESTION_VERSION
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(ProfileStore.getWorkoutStorageKey());
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+          if (!appState.walkCompleted) appState.walkCompleted = {};
+          if (
+            Number(parsed.progressionSuggestionVersion || 0) <
+            PROGRESSION_SUGGESTION_VERSION
+          ) {
+            Object.values(appState.logs || {}).forEach(log => {
+              if (!log) return;
+              const setCount = Math.max(
+                Array.isArray(log.weights) ? log.weights.length : 0,
+                Array.isArray(log.reps) ? log.reps.length : 0,
+                Array.isArray(log.completed) ? log.completed.length : 0
+              );
+              log.suggestionApplied = Array.from({ length: setCount }, (_, setIdx) =>
+                Boolean(
+                  (Array.isArray(log.completed) && log.completed[setIdx]) ||
+                  String(Array.isArray(log.reps) && log.reps[setIdx] || "").trim()
+                )
+              );
+              log.suggestionNeedsRefresh = log.suggestionApplied.map(applied => !applied);
+            });
+            appState.progressionSuggestionVersion = PROGRESSION_SUGGESTION_VERSION;
+            saveState();
+          }
+        } else {
+          const startWeekday = ProgramCalendar.getWeekdayOffset(getProgramStartDate());
+          const initialDay = DAYS.find(day =>
+            day.id === "weekend"
+              ? startWeekday === 5 || startWeekday === 6
+              : day.dateOffset === startWeekday
+          );
+          if (initialDay) appState.activeDay = initialDay.id;
+        }
+      } catch (e) {
+        console.warn("Could not load state from localStorage", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        appState.progressionSuggestionVersion = PROGRESSION_SUGGESTION_VERSION;
+        localStorage.setItem(ProfileStore.getWorkoutStorageKey(), JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save state to localStorage", e);
+      }
+    }
+
+    function getRepBounds(step) {
+      const match = step.reps.match(/(\d+)\s*[–-]\s*(\d+)/);
+      return match
+        ? { min: Number(match[1]), max: Number(match[2]) }
+        : null;
+    }
+
+    function getLoggedRepCount(value) {
+      const match = String(value === null || value === undefined ? "" : value)
+        .match(/^\s*(\d+)/);
+      return match ? Number(match[1]) : null;
+    }
+
+    function getCompletedPreviousSet(weekId, dayId, step, setIdx) {
+      if (weekId <= 1) return null;
+      const previousLog = appState.logs[`w${weekId - 1}_${dayId}_s${step.stepNum}`];
+      if (
+        !previousLog ||
+        !Array.isArray(previousLog.completed) ||
+        !previousLog.completed[setIdx]
+      ) {
+        return null;
+      }
+
+      const weight = Number(previousLog.weights && previousLog.weights[setIdx]);
+      return {
+        weight: Number.isFinite(weight) ? weight : step.defaultWeight,
+        reps: getLoggedRepCount(previousLog.reps && previousLog.reps[setIdx])
+      };
+    }
+
+    function getSetSuggestion(weekId, dayId, step, setIdx) {
+      const repBounds = getRepBounds(step);
+      const fallback = {
+        weight: step.defaultWeight,
+        reps: repBounds ? repBounds.min : null,
+        guidance: "Base program suggestion"
+      };
+      if (step.isWarmup || weekId <= 1) return fallback;
+
+      const previousSet = getCompletedPreviousSet(weekId, dayId, step, setIdx);
+      if (!previousSet) return fallback;
+
+      if (weekId === 2) {
+        const reps = repBounds && previousSet.reps !== null
+          ? Math.min(repBounds.max, previousSet.reps + 1)
+          : fallback.reps;
+        const isCappedSquatOrHinge =
+          previousSet.weight >= 35 && /squat|romanian deadlift|\brdl\b/i.test(step.title);
+        return {
+          weight: previousSet.weight,
+          reps,
+          guidance: isCappedSquatOrHinge
+            ? "Hold Week 1 load, add a clean rep, or use the 1.5-rep pulse if the 35 lb load feels light."
+            : "Hold Week 1 load and add one clean rep per set."
+        };
+      }
+
+      if (weekId === 3) {
+        const week1Set = getCompletedPreviousSet(2, dayId, step, setIdx);
+        const week2Suggestion = getSetSuggestion(2, dayId, step, setIdx);
+        const hasWeek2Target = Boolean(
+          week1Set &&
+          week1Set.reps !== null &&
+          week2Suggestion.reps !== null
+        );
+        const metWeek2Target = Boolean(
+          hasWeek2Target &&
+          previousSet.reps !== null &&
+          previousSet.reps >= week2Suggestion.reps
+        );
+        const canIncreaseLoad =
+          metWeek2Target &&
+          previousSet.weight > 0 &&
+          previousSet.weight < 35;
+        return {
+          weight: canIncreaseLoad ? previousSet.weight + 5 : previousSet.weight,
+          reps: repBounds
+            ? canIncreaseLoad
+              ? previousSet.reps
+              : previousSet.reps === null
+                ? repBounds.min
+                : Math.min(previousSet.reps, repBounds.max)
+            : null,
+          guidance: canIncreaseLoad
+            ? `Week 2 target met: increase load by 5 lb and maintain ${previousSet.reps} reps.`
+            : previousSet.weight >= 35
+              ? "At the 35 lb cap: keep the load and use 2-second pauses or an immediate mechanical drop set."
+              : hasWeek2Target
+                ? `Hold the Week 2 load and reach ${week2Suggestion.reps} reps before increasing.`
+                : "Hold the Week 2 load; log Week 1 reps to establish the progression target."
+        };
+      }
+
+      if (weekId === 4) {
+        const suggestedReps = repBounds && previousSet.reps !== null
+          ? Math.min(repBounds.max, previousSet.reps + 1)
+          : fallback.reps;
+        return {
+          weight: previousSet.weight,
+          reps: suggestedReps,
+          guidance: repBounds && previousSet.reps >= repBounds.max
+            ? "At the top of the rep range: hold the Week 3 load and consolidate."
+            : "Hold the Week 3 load and add one rep per set."
+        };
+      }
+
+      return fallback;
+    }
+
+    function calculateSetPotency(weekId, dayId, step, setIdx, log) {
+      if (weekId < 2 || step.isWarmup) return 1;
+
+      const suggestion = getSetSuggestion(weekId, dayId, step, setIdx);
+      const actualWeight = Number(log.weights[setIdx]);
+      const actualReps = getLoggedRepCount(log.reps[setIdx]);
+      const suggestedReps = suggestion.reps === null
+        ? getLoggedRepCount(step.reps)
+        : suggestion.reps;
+      const ratios = [];
+
+      if (suggestion.weight > 0) {
+        ratios.push(Number.isFinite(actualWeight) ? actualWeight / suggestion.weight : 0);
+      }
+      if (suggestedReps !== null && suggestedReps > 0) {
+        ratios.push(actualReps === null ? 0 : actualReps / suggestedReps);
+      }
+
+      return ratios.length
+        ? Math.max(0, Math.min(1, ...ratios))
+        : 1;
+    }
+
+    function renderUserGreeting() {
+      let name = "";
+      try {
+        const activeProfile = ProfileStore.getActiveProfile();
+        const savedProfile = activeProfile
+          ? localStorage.getItem(ProfileStore.getIntakeStorageKey(activeProfile.id))
+          : null;
+        if (savedProfile) {
+          const profile = JSON.parse(savedProfile);
+          if (typeof profile.name === "string") name = profile.name.trim();
+        }
+      } catch (e) {
+        console.warn("Could not load personalization profile from localStorage", e);
+      }
+
+      const greeting = document.getElementById("userGreeting");
+      if (!greeting) return;
+      greeting.textContent = name ? `Welcome back, ${name}.` : "";
+      greeting.classList.toggle("hidden", !name);
+    }
+
+    function getStepLog(weekId, dayId, step) {
+      const key = `w${weekId}_${dayId}_s${step.stepNum}`;
+      if (!appState.logs[key]) {
+        appState.logs[key] = {
+          weights: Array.from(
+            { length: step.sets },
+            (_, setIdx) => getSetSuggestion(weekId, dayId, step, setIdx).weight
+          ),
+          reps: Array(step.sets).fill(""),
+          completed: Array(step.sets).fill(false),
+          suggestionApplied: Array(step.sets).fill(false),
+          suggestionNeedsRefresh: Array(step.sets).fill(false)
+        };
+      } else {
+        const log = appState.logs[key];
+        if (!Array.isArray(log.suggestionApplied)) {
+          log.suggestionApplied = Array(step.sets).fill(false);
+        }
+        if (!Array.isArray(log.suggestionNeedsRefresh)) {
+          log.suggestionNeedsRefresh = Array(step.sets).fill(false);
+        }
+        for (let setIdx = 0; setIdx < step.sets; setIdx++) {
+          const needsRefresh = log.suggestionNeedsRefresh[setIdx];
+          if (log.suggestionApplied[setIdx] && !needsRefresh) continue;
+          const previousSet = getCompletedPreviousSet(weekId, dayId, step, setIdx);
+          const isCompleted = Boolean(
+            Array.isArray(log.completed) && log.completed[setIdx]
+          );
+          if (isCompleted) {
+            log.suggestionApplied[setIdx] = true;
+            log.suggestionNeedsRefresh[setIdx] = false;
+            continue;
+          }
+
+          log.weights[setIdx] = getSetSuggestion(weekId, dayId, step, setIdx).weight;
+          if (needsRefresh && previousSet) {
+            if (Array.isArray(log.reps)) log.reps[setIdx] = "";
+            log.suggestionNeedsRefresh[setIdx] = false;
+          }
+        }
+      }
+      return appState.logs[key];
+    }
+
+    function getRunDayPlan(weekId, dayId) {
+      const key = `w${weekId}_${dayId}`;
+      if (!appState.runPlan[key]) {
+        const defaultPreset =
+          dayId === "sat" ? "easy_conversational" :
+          dayId === "wed" ? "light_flush" :
+          "rest_walk";
+        appState.runPlan[key] = {
+          presetId: defaultPreset,
+          notes: ""
+        };
+      }
+      return appState.runPlan[key];
+    }
+
+    function isWalkCompleted(weekId, dayId) {
+      if (!appState.walkCompleted) appState.walkCompleted = {};
+      return Boolean(appState.walkCompleted[`w${weekId}_${dayId}`]);
+    }
+
+    function isWalkEligible(dayId) {
+      return ["mon", "tue", "thu", "fri"].includes(dayId);
+    }
+
+    // =========================================================================
+    // DYNAMIC PROGRAM CALENDAR
+    // =========================================================================
+
+    function getProgramStartDate() {
+      const activeProfile = ProfileStore.getActiveProfile();
+      const raw = activeProfile
+        ? localStorage.getItem(ProfileStore.getIntakeStorageKey(activeProfile.id))
+        : null;
+      const profile = raw ? JSON.parse(raw) : null;
+      return ProgramCalendar.getStartDate(profile) || ProgramCalendar.parseDateKey(ProgramCalendar.formatDateKey(new Date()));
+    }
+
+    function getFormattedSessionDate(weekId, dayOffset, isWeekend) {
+      return ProgramCalendar.formatSessionDate(getProgramStartDate(), weekId, dayOffset, Boolean(isWeekend));
+    }
+
+    function getProgramOrderedDays() {
+      const startDate = getProgramStartDate();
+      return [...DAYS].sort((a, b) => {
+        const getOffset = day => day.id === "weekend"
+          ? Math.min(
+            ProgramCalendar.getRelativeWeekdayOffset(startDate, 5),
+            ProgramCalendar.getRelativeWeekdayOffset(startDate, 6)
+          )
+          : ProgramCalendar.getRelativeWeekdayOffset(startDate, day.dateOffset);
+        return getOffset(a) - getOffset(b);
+      });
+    }
+
+    function getProgramOrderedRunDays() {
+      const startDate = getProgramStartDate();
+      return [...RUN_PLAN_DAYS].sort((a, b) =>
+        ProgramCalendar.getRelativeWeekdayOffset(startDate, a.dateOffset) -
+        ProgramCalendar.getRelativeWeekdayOffset(startDate, b.dateOffset)
+      );
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+
+    function renderAll() {
+      renderWeekTabs();
+      renderDayTabs();
+      renderActiveDayContent();
+      renderRunningConditioningSection();
+      updateSessionProgress();
+    }
+
+    function renderRunningConditioningSection() {
+      const selectedDayId = appState.runSelectedDay || "sat";
+      const dayMeta = RUN_PLAN_DAYS.find(d => d.id === selectedDayId) ||
+        RUN_PLAN_DAYS.find(d => d.id === "sat");
+      const plan = getRunDayPlan(appState.activeWeek, dayMeta.id);
+      const activePreset = RUN_PRESETS.find(p => p.id === plan.presetId) || RUN_PRESETS[0];
+
+      const daySelector = document.getElementById("runDaySelector");
+      daySelector.innerHTML = getProgramOrderedRunDays().map(d => {
+        const isSelected = d.id === dayMeta.id;
+        const dPlan = getRunDayPlan(appState.activeWeek, d.id);
+        const hasCustomNote = Boolean(dPlan.notes && dPlan.notes.trim().length > 0);
+        const dateStr = getFormattedSessionDate(appState.activeWeek, d.dateOffset);
+        return `
+          <button onclick="selectRunPlanDay('${d.id}')"
+            class="run-day-option" data-selected="${isSelected}">
+            <div class="run-day-heading">
+              <span class="run-day-name">${d.label}</span>
+              ${hasCustomNote ? '<span class="run-note-indicator" title="Has saved notes"></span>' : ''}
+            </div>
+            <div class="run-day-type" data-slot="${d.slotType}">${d.badge}</div>
+            <div class="run-day-date">${dateStr}</div>
+          </button>
+        `;
+      }).join("");
+
+      const presetContainer = document.getElementById("runPresetButtons");
+      presetContainer.innerHTML = RUN_PRESETS.map(preset => {
+        const active = preset.id === plan.presetId;
+        return `
+          <button onclick="selectRunPreset('${preset.id}')"
+            class="run-preset-option" data-selected="${active}">
+            <div class="run-preset-title">${preset.title}</div>
+            <div class="run-preset-target">${preset.target}</div>
+            <p class="run-preset-summary">${preset.summary}</p>
+          </button>
+        `;
+      }).join("");
+
+      const guidanceBox = document.getElementById("runDayGuidanceBox");
+
+      guidanceBox.innerHTML = `
+        <div class="run-guidance-heading-row">
+          <span class="run-guidance-heading" data-slot="${dayMeta.slotType}">
+            ${dayMeta.fullName} (Week ${appState.activeWeek}) • ${getFormattedSessionDate(appState.activeWeek, dayMeta.dateOffset)}
+          </span>
+        </div>
+        <p class="run-guidance-copy">${dayMeta.guidance}</p>
+        <div class="run-selected-mode">
+          Selected Mode: <span class="run-selected-mode__preset">${activePreset.title}</span> (${activePreset.target})
+        </div>
+      `;
+
+      const notesEl = document.getElementById("runNotesTextarea");
+      if (notesEl && notesEl.value !== plan.notes) {
+        notesEl.value = plan.notes;
+      }
+
+      const badgeEl = document.getElementById("runPlanSavedBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `Week ${appState.activeWeek} • ${dayMeta.fullName} • ${getFormattedSessionDate(appState.activeWeek, dayMeta.dateOffset)}`;
+      }
+    }
+
+    function renderWeekTabs() {
+      const container = document.getElementById("weekTabs");
+      const activeWeekObj = WEEKS.find(w => w.id === appState.activeWeek);
+
+      container.innerHTML = WEEKS.map(week => {
+        const isActive = week.id === appState.activeWeek;
+        const range = ProgramCalendar.getWeekRange(getProgramStartDate(), week.id);
+        const dates = ProgramCalendar.formatDateRange(range.start, range.end);
+        return `
+          <button onclick="selectWeek(${week.id})"
+            class="week-tab" data-active="${isActive}">
+            <div class="week-tab__top">
+              <span class="week-tab__label">${week.label}</span>
+              ${isActive ? '<span class="week-tab__active-dot"></span>' : ''}
+            </div>
+            <div class="week-tab__dates" data-active="${isActive}">${dates}</div>
+          </button>
+        `;
+      }).join("");
+
+      const directiveBanner = document.getElementById("weekDirectiveBanner");
+      directiveBanner.innerHTML = `
+        <div class="space-y-1">
+          <div class="week-directive-heading">
+            <span class="week-focus-label">${activeWeekObj.label} Focus: ${activeWeekObj.focus}</span>
+            <span class="week-rep-modifier">${activeWeekObj.repModifier}</span>
+          </div>
+          <p class="week-directive-copy">${activeWeekObj.directive}</p>
+        </div>
+      `;
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById("dayTabs");
+      const startWeekday = getProgramStartDate().toLocaleDateString("en-US", { weekday: "long" });
+      document.getElementById("weeklyScheduleLabel").textContent =
+        `Program Week Schedule • Starts ${startWeekday}`;
+      container.innerHTML = getProgramOrderedDays().map(day => {
+        const isActive = day.id === appState.activeDay;
+        const dateStr = getFormattedSessionDate(appState.activeWeek, day.dateOffset, day.id === "weekend");
+        const dayCompletion = calculateDayCompletion(appState.activeWeek, day);
+        const progressState = day.isRest && dayCompletion === 100
+          ? "rest"
+          : dayCompletion === 110
+            ? "bonus"
+            : dayCompletion === 100
+              ? "complete"
+              : "pending";
+
+        return `
+          <button onclick="selectDay('${day.id}')"
+            class="day-tab" data-active="${isActive}">
+            <div>
+              <div class="day-tab__top">
+                <span class="day-tab__name">${day.dayName}</span>
+                <span class="day-progress-badge" data-state="${progressState}">
+                  ${progressState === "rest" ? "REST" : `${dayCompletion}%`}
+                </span>
+              </div>
+              <div class="day-tab__date">${dateStr}</div>
+            </div>
+            <div class="day-tab__title" data-active="${isActive}">
+              ${day.title}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderActiveDayContent() {
+      const day = DAYS.find(d => d.id === appState.activeDay);
+      const dateStr = getFormattedSessionDate(appState.activeWeek, day.dateOffset, day.id === "weekend");
+      const walkCompleted = isWalkCompleted(appState.activeWeek, day.id);
+      const headerCard = document.getElementById("dayHeaderCard");
+      const stepsContainer = document.getElementById("stepsContainer");
+
+      headerCard.innerHTML = `
+        <div class="day-overview-layout">
+          <div class="space-y-1.5">
+            <div class="day-overview-badges">
+              <span class="day-date-chip">
+                ${day.dayName.toUpperCase()} • ${dateStr}
+              </span>
+              <span class="day-duration-chip">
+                ${day.duration}
+              </span>
+            </div>
+            <h2 class="day-overview-title">${day.title}</h2>
+            <p class="text-sm text-zinc-400">${day.subtitle}</p>
+          </div>
+
+          <div class="elbow-focus-card">
+            <div class="elbow-rule-title">
+              ${renderProtectionIcon()}
+              <span>Tennis Elbow Protection Rule</span>
+            </div>
+            <p class="elbow-focus-copy">${day.elbowFocus}</p>
+          </div>
+        </div>
+
+      `;
+
+      if (day.isRest) {
+        stepsContainer.innerHTML = `
+          <div class="recovery-checklist-card">
+            <div class="recovery-heading-row">
+              <h3 class="recovery-card-title">Structured Recovery &amp; Tissue Repair Checklist</h3>
+              <span class="recovery-load-badge">Zero Lifting Load</span>
+            </div>
+            <div class="recovery-items-grid">
+              ${day.recoveryChecklist.map((item, idx) => `
+                <div class="recovery-checklist-item">
+                  <div class="flex items-center gap-2">
+                    <span class="recovery-step-number">${idx + 1}</span>
+                    <h4 class="recovery-item-title">${item.title}</h4>
+                  </div>
+                  <p class="recovery-item-copy">${item.detail}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Render Each Sequential Workout Step
+      stepsContainer.innerHTML = day.steps.map(step => {
+        const log = getStepLog(appState.activeWeek, day.id, step);
+        const allSetsDone = log.completed.every(Boolean);
+        const missedSuggestionSets = appState.activeWeek >= 2 && !step.isWarmup
+          ? Array.from({ length: step.sets }, (_, setIdx) => {
+            if (!log.completed[setIdx]) return null;
+            const potency = calculateSetPotency(appState.activeWeek, day.id, step, setIdx, log);
+            return potency < 1 ? { setIdx, potency } : null;
+          }).filter(Boolean)
+          : [];
+
+        const indicatorState = allSetsDone
+          ? "complete"
+          : step.isWarmup
+            ? "warmup"
+            : "working";
+
+        return `
+          <article class="exercise-card" data-complete="${allSetsDone}">
+            
+            <!-- Step Top Header -->
+            <div class="exercise-card__header">
+              <div class="exercise-heading">
+                <div class="step-indicator" data-state="${indicatorState}">
+                  ${allSetsDone ? '✓' : `0${step.stepNum}`}
+                </div>
+                <div>
+                  <div class="exercise-tags">
+                    <span class="step-kind" data-kind="${step.isWarmup ? 'warmup' : 'working'}">
+                      ${step.isWarmup ? 'STEP 01 • WARM-UP' : `STEP 0${step.stepNum} • WORKING EXERCISE`}
+                    </span>
+                    <span class="exercise-step-label">
+                      ${step.recommendedPair}
+                    </span>
+                  </div>
+                  <h3 class="exercise-title">${step.title}</h3>
+                </div>
+              </div>
+
+              <!-- Prescriptions & Quick Rest Button -->
+              <div class="exercise-metrics">
+                <div class="exercise-metric-chip">
+                  <span class="text-zinc-400">Volume:</span>
+                  <span class="text-white font-bold">${step.sets} × ${step.reps}</span>
+                </div>
+                <div class="exercise-metric-chip">
+                  <span class="text-zinc-400">Tempo:</span>
+                  <span class="text-amber-300 font-semibold">${step.tempo}</span>
+                </div>
+                ${step.restSec > 0 ? `
+                  <button onclick="startRestForStep(${step.restSec})"
+                    class="exercise-rest-button">
+                    <span>⏱ Rest ${step.restSec}s</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Main 12-Column Step Body -->
+            <div class="exercise-card__body">
+              
+              <!-- Left 7 Columns: Step-by-Step Cues, Phase Visuals, Verification & Set Tracker -->
+              <div class="lg:col-span-7 space-y-5">
+                
+                <!-- Movement Phase Strip & Biomechanical Visual -->
+                <div class="movement-phase-card">
+                  <div class="movement-phase-heading">
+                    <span class="movement-phase-title">Movement Phase Visual</span>
+                    <span class="movement-phase-caption">3-Phase Execution</span>
+                  </div>
+                  ${renderExerciseDiagramSVG(step.diagramType)}
+                  <div class="movement-phase-grid">
+                    ${step.phases.map(p => `
+                      <div class="movement-phase-step">
+                        <div class="phase-name">${p.name}</div>
+                        <div class="phase-description">${p.desc}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <!-- Step-by-Step Execution Checklist -->
+                <div class="space-y-2">
+                  <h4 class="cue-section-title">Step-by-Step Execution Cues</h4>
+                  <ol class="space-y-2">
+                    ${step.cues.map((cue, idx) => `
+                      <li class="exercise-cue">
+                        <span class="cue-number">${idx + 1}</span>
+                        <span>${cue}</span>
+                      </li>
+                    `).join("")}
+                  </ol>
+                </div>
+
+                <!-- Form Verification & Elbow Guardrail -->
+                <div class="exercise-guidance-grid">
+                  <div class="form-guidance-card">
+                    <div class="form-verification-title">✓ Form Verification</div>
+                    <p class="exercise-guidance-copy">${step.verification}</p>
+                  </div>
+                  <div class="elbow-guidance-card">
+                    <div class="elbow-guardrail-title">
+                      ${renderProtectionIcon()}
+                      <span>Elbow Guardrail</span>
+                    </div>
+                    <p class="exercise-guidance-copy">${step.elbowGuardrail}</p>
+                  </div>
+                </div>
+
+                <!-- Interactive Set Tracker Table -->
+                <div class="set-tracker-card">
+                  <div class="set-tracker-heading">
+                    <span class="set-tracker-title">Interactive Set &amp; Load Log</span>
+                    <span class="set-tracker-status">Auto-Saved</span>
+                  </div>
+                  ${appState.activeWeek > 1 ? `
+                    <p class="text-[11px] text-zinc-500">
+                      Suggestions use completed sets from Week ${appState.activeWeek - 1}; rep targets are placeholders, not saved results.
+                    </p>
+                  ` : ""}
+                  <div class="space-y-2">
+                    ${Array.from({ length: step.sets }).map((_, setIdx) => {
+                      const isChecked = log.completed[setIdx];
+                      const selectedWt = log.weights[setIdx];
+                      const repVal = log.reps[setIdx];
+                      const suggestion = getSetSuggestion(appState.activeWeek, day.id, step, setIdx);
+                      const suggestedWeight = suggestion.weight === 0
+                        ? "Bodyweight"
+                        : `${suggestion.weight} lb`;
+                      const suggestedReps = suggestion.reps === null
+                        ? step.reps
+                        : `${suggestion.reps} reps`;
+
+                      return `
+                        <div class="set-row" data-complete="${isChecked}">
+                          <div class="set-row__identity">
+                            <button onclick="toggleSetComplete('${day.id}', ${step.stepNum}, ${setIdx}, ${step.restSec})"
+                              class="set-complete-button" data-checked="${isChecked}"
+                              aria-label="Mark Set ${setIdx + 1} complete">
+                              ${isChecked ? '✓' : setIdx + 1}
+                            </button>
+                            <div>
+                              <span class="set-name" data-checked="${isChecked}">
+                                ${step.isWarmup ? 'Warm-Up' : `Set ${setIdx + 1}`}
+                              </span>
+                              <div class="text-[10px] text-zinc-500" title="${suggestion.guidance}">
+                                Suggestion: ${suggestedWeight} • ${suggestedReps}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="set-entry-controls">
+                            <label class="set-entry-label">
+                              <span class="hidden xs:inline">Pair:</span>
+                              <select onchange="updateSetWeight('${day.id}', ${step.stepNum}, ${setIdx}, this.value)"
+                                class="set-weight-select">
+                                <option value="0" ${selectedWt == 0 ? 'selected' : ''}>BW</option>
+                                ${DUMBBELL_WEIGHTS.map(w => `
+                                  <option value="${w}" ${selectedWt == w ? 'selected' : ''}>${w} lbs</option>
+                                `).join("")}
+                              </select>
+                            </label>
+
+                            <label class="set-entry-label">
+                              <span>Reps:</span>
+                              <input type="text"
+                                id="reps_${day.id}_${step.stepNum}_${setIdx}"
+                                value="${repVal}"
+                                placeholder="${step.isWarmup ? '5m' : suggestion.reps === null ? step.reps.split(' ')[0] : suggestion.reps}"
+                                title="${suggestion.guidance}"
+                                aria-label="Reps for Set ${setIdx + 1}"
+                                onchange="updateSetReps('${day.id}', ${step.stepNum}, ${setIdx}, this.value)"
+                                class="set-reps-input"
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                    ${missedSuggestionSets.length ? `
+                      <div role="status" class="suggestion-warning">
+                        <span class="suggestion-warning__icon" aria-hidden="true">⚠</span>
+                        <span>Suggestion not met for ${missedSuggestionSets.map(({ setIdx, potency }) => `Set ${setIdx + 1} (${Math.round(potency * 100)}% potency)`).join(", ")} — load or reps fell short.</span>
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 5 Columns: Anatomical Muscle Group Highlight Map & Target Breakdown -->
+              <div class="muscle-target-column">
+                ${renderAnatomicalSVG(step.primaryMuscles, step.secondaryMuscles)}
+
+                <div class="muscle-target-card">
+                  <div>
+                    <span class="muscle-primary-title">Primary Target Muscles</span>
+                    <div class="flex flex-wrap gap-1.5 mt-1.5">
+                      ${step.primaryLabels.map(lbl => `
+                        <span class="muscle-target-label-primary">
+                          ${lbl}
+                        </span>
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="muscle-secondary-title">Secondary Stabilizers</span>
+                    <div class="flex flex-wrap gap-1.5 mt-1.5">
+                      ${step.secondaryLabels.map(lbl => `
+                        <span class="muscle-target-label-secondary">
+                          ${lbl}
+                        </span>
+                      `).join("")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join("") + (isWalkEligible(day.id) ? `
+        <article class="optional-walk-card" data-complete="${walkCompleted}">
+          <div class="optional-walk-card__header">
+            <div class="flex items-center gap-3">
+              <div class="optional-walk-icon" data-complete="${walkCompleted}" aria-hidden="true">
+                ${walkCompleted ? '✓' : '★'}
+              </div>
+              <div>
+                <div class="optional-walk-tag">OPTIONAL WALK • BONUS PROGRESS</div>
+                <h3 class="optional-walk-title">Additional Walk</h3>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleWalk('${day.id}')"
+              aria-pressed="${walkCompleted}"
+              class="optional-walk-button" data-complete="${walkCompleted}">
+              ${walkCompleted ? '✓ Walk Complete' : 'Mark Walk Complete'}
+            </button>
+          </div>
+          <div class="optional-walk-description">
+            Adds 10% bonus progress after all workout sets are complete. Daily progress is capped at 110%.
+          </div>
+        </article>
+      ` : "");
+    }
+
+    function calculateDayCompletion(weekId, day) {
+      const basePct = (() => {
+        if (day.isRest) return 100;
+        let totalSets = 0;
+        let totalPotency = 0;
+        day.steps.forEach(step => {
+          const log = getStepLog(weekId, day.id, step);
+          totalSets += step.sets;
+          log.completed.forEach((completed, setIdx) => {
+            if (completed) {
+              totalPotency += calculateSetPotency(weekId, day.id, step, setIdx, log);
+            }
+          });
+        });
+        return totalSets === 0 ? 0 : Math.round((totalPotency / totalSets) * 100);
+      })();
+
+      return basePct === 100 && isWalkEligible(day.id) && isWalkCompleted(weekId, day.id) ? 110 : basePct;
+    }
+
+    function updateSessionProgress() {
+      const day = DAYS.find(d => d.id === appState.activeDay);
+      const pct = calculateDayCompletion(appState.activeWeek, day);
+      document.getElementById("sessionProgressBar").style.width = `${Math.min(pct, 100)}%`;
+      document.getElementById("sessionProgressLabel").textContent = `${pct}%`;
+      const progressTrack = document.getElementById("sessionProgressTrack");
+      progressTrack.setAttribute("aria-valuenow", String(pct));
+      progressTrack.setAttribute("aria-valuetext", `${pct}%`);
+      document.getElementById("mobileProgressText").textContent = `${pct}%`;
+      document.getElementById("desktopProgressText").textContent = `Session Completion: ${pct}%`;
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Initialize workspace on load
+    window.addEventListener("DOMContentLoaded", () => {
+      Promise.all([window.headerReady, window.dayDataReady]).then(([headerLoaded, dayData]) => {
+        if (!headerLoaded || !dayData) return;
+
+        DAYS = dayData;
+        renderProfileSelector("profileSelector");
+        loadState();
+        const requestedParams = new URLSearchParams(window.location.search);
+        const requestedWeek = Number(requestedParams.get("week"));
+        const requestedDayId = requestedParams.get("day");
+        const requestedDay = DAYS.find(day => day.id === requestedDayId);
+        if (
+          Number.isInteger(requestedWeek) &&
+          WEEKS.some(week => week.id === requestedWeek) &&
+          requestedDay &&
+          !requestedDay.isRest
+        ) {
+          appState.activeWeek = requestedWeek;
+          appState.activeDay = requestedDay.id;
+          saveState();
+        }
+        renderUserGreeting();
+        renderAll();
+        updateTimerUI();
+      });
+    });
+  </script>
+</body>
+</html>

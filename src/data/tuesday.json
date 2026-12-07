@@ -1,0 +1,351 @@
+{
+    "id":  "tue",
+    "dayName":  "Tuesday",
+    "dateOffset":  1,
+    "title":  "Lower Body A",
+    "subtitle":  "Paused Goblet Squats, RDLs, Bulgarian Split Squats, Reverse Lunges, Floor Hamstring Curls \u0026 Calves",
+    "duration":  "55–60 min",
+    "isRest":  false,
+    "elbowFocus":  "Cup goblet dumbbell under palms; keep arms acting as relaxed hooks on RDLs, lunges, and split squats.",
+    "steps":  [
+                  {
+                      "stepNum":  1,
+                      "isWarmup":  true,
+                      "title":  "Hip, Ankle \u0026 Posterior Chain Activation",
+                      "sets":  1,
+                      "reps":  "5 min continuous",
+                      "restSec":  0,
+                      "defaultWeight":  15,
+                      "recommendedPair":  "Bodyweight / 15 lb warm-up",
+                      "tempo":  "Smooth Mobility",
+                      "cues":  [
+                                   "Perform 10 bodyweight hip hinges pushing hips back with soft knees to wake up hamstrings.",
+                                   "Complete 8 slow bodyweight squats with a 2-second bottom pause, pressing knees out over toes.",
+                                   "Do 8 alternating reverse lunges (4 per leg) and 15 seconds of ankle rocks per side.",
+                                   "Perform 1 light warm-up set of 10 goblet squats with a 15 lb dumbbell."
+                               ],
+                      "verification":  "Ankles track smoothly forward, hip crease opens cleanly, and knees feel warm.",
+                      "elbowGuardrail":  "Keep elbows tucked tightly against ribs during goblet warm-ups.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "hamstrings",
+                                               "calves"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hamstrings",
+                                              "Ankle/Calf Complex"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "1. Hip Hinges",
+                                         "desc":  "10 reps, flat back, ham stretch"
+                                     },
+                                     {
+                                         "name":  "2. Paused Squats",
+                                         "desc":  "8 reps w/ 2s bottom hold"
+                                     },
+                                     {
+                                         "name":  "3. Ankle Rocks",
+                                         "desc":  "15s per side, heel planted"
+                                     }
+                                 ],
+                      "diagramType":  "warmup_lower"
+                  },
+                  {
+                      "stepNum":  2,
+                      "isWarmup":  false,
+                      "title":  "1.5-Rep Paused Dumbbell Goblet Squat",
+                      "sets":  4,
+                      "reps":  "10–14 reps",
+                      "restSec":  90,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "30 or 35 lb dumbbell (or twin 25–30 lb shoulder rack)",
+                      "tempo":  "3s Down • 1s Pause • Half-Up • Full Stand",
+                      "cues":  [
+                                   "Cup the top bell of a 35 lb dumbbell against your sternum with elbows tucked vertically down.",
+                                   "Descend for 3 seconds to full depth, pause 1 second, rise halfway up, drop back to the bottom, and stand tall (= 1 rep).",
+                                   "1.5-rep mechanics keep quads under peak tension at the bottom so 35 lbs challenges an experienced lifter."
+                               ],
+                      "verification":  "Heels remain glued to the floor, torso stays upright, and quads hit intense metabolic fatigue.",
+                      "elbowGuardrail":  "Palm-cradling the dumbbell bell requires zero wrist or forearm extensor strain.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "abs",
+                                               "upperBack"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Core",
+                                              "Thoracic Extensors"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Goblet Lock",
+                                         "desc":  "Bell at sternum, elbows tucked"
+                                     },
+                                     {
+                                         "name":  "1.5 Bottom Pulse",
+                                         "desc":  "3s down, 1s pause, half-rep"
+                                     },
+                                     {
+                                         "name":  "Full Drive",
+                                         "desc":  "Stand tall through mid-foot"
+                                     }
+                                 ],
+                      "diagramType":  "goblet_squat"
+                  },
+                  {
+                      "stepNum":  3,
+                      "isWarmup":  false,
+                      "title":  "Dumbbell Romanian Deadlift (RDL)",
+                      "sets":  4,
+                      "reps":  "10–14 reps",
+                      "restSec":  90,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "30 or 35 lb pairs",
+                      "tempo":  "3s Hinge • 1s Stretch Hold • 1s Lockout",
+                      "cues":  [
+                                   "Stand hip-width apart holding 30–35 lb pairs in front of thighs with a neutral/semi-neutral grip.",
+                                   "Unlock your knees (~15° bend) and freeze that knee angle throughout the set.",
+                                   "Push hips straight backward for 3 seconds while shaving the dumbbells down your legs until hamstrings reach full stretch.",
+                                   "Pause 1 second in the deep stretch, then drive hips forward to stand without hyperextending your lower back."
+                               ],
+                      "verification":  "Deep hamstring stretch felt mid-belly on every rep with zero lower-back rounding.",
+                      "elbowGuardrail":  "Keep arms acting purely as relaxed hooks—never bend elbows at the top.",
+                      "primaryMuscles":  [
+                                             "hamstrings",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "upperBack",
+                                               "forearms"
+                                           ],
+                      "primaryLabels":  [
+                                            "Hamstrings",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Spinal Erectors",
+                                              "Grip/Forearms"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Top Brace",
+                                         "desc":  "Soft knees, lats packed down"
+                                     },
+                                     {
+                                         "name":  "3s Hip Hinge",
+                                         "desc":  "Hips push back, bells graze legs"
+                                     },
+                                     {
+                                         "name":  "Glute Lockout",
+                                         "desc":  "Drive hips through, neutral spine"
+                                     }
+                                 ],
+                      "diagramType":  "rdl"
+                  },
+                  {
+                      "stepNum":  4,
+                      "isWarmup":  false,
+                      "title":  "Dumbbell Bulgarian Split Squat",
+                      "sets":  3,
+                      "reps":  "8–12 reps / leg",
+                      "restSec":  90,
+                      "defaultWeight":  30,
+                      "recommendedPair":  "20, 25, 30, or 35 lb pairs",
+                      "tempo":  "3s Lower • 1s Bottom • 1s Press",
+                      "cues":  [
+                                   "Stand 2 feet in front of a bench or couch, resting the laces of your back foot on the pad behind you.",
+                                   "Hold dumbbells at your sides in a neutral grip with shoulders packed down.",
+                                   "Lower your back knee straight toward the floor over 3 seconds, pause 1 second, and press hard through the front mid-foot."
+                               ],
+                      "verification":  "Front knee tracks over the 2nd/3rd toe without caving inward and balance stays locked in.",
+                      "elbowGuardrail":  "Unilateral loading doubles effective resistance per leg without heavy spinal compression.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "hamstrings",
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps (Lead Leg)",
+                                            "Gluteus Maximus \u0026 Medius"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hamstrings",
+                                              "Core Stabilizers"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Split Stance",
+                                         "desc":  "Rear laces on pad, torso braced"
+                                     },
+                                     {
+                                         "name":  "3s Descent",
+                                         "desc":  "Rear knee drops, front shin steady"
+                                     },
+                                     {
+                                         "name":  "Front Heel Drive",
+                                         "desc":  "Push floor away, hips square"
+                                     }
+                                 ],
+                      "diagramType":  "bulgarian"
+                  },
+                  {
+                      "stepNum":  5,
+                      "isWarmup":  false,
+                      "title":  "Deficit or Flat Dumbbell Reverse Lunge (Quad \u0026 Glute Volume)",
+                      "sets":  3,
+                      "reps":  "10–12 reps / leg",
+                      "restSec":  75,
+                      "defaultWeight":  25,
+                      "recommendedPair":  "20, 25, or 30 lb pairs",
+                      "tempo":  "2.5s Step Back • 0.5s Tap • 1s Drive",
+                      "cues":  [
+                                   "Hold dumbbells at your sides (or racked on shoulders if grip wants a break) and stand hip-width apart.",
+                                   "Step one foot backward and lower your back knee smoothly until it lightly taps the floor.",
+                                   "Drive forcefully through your front heel to stand without pushing off the back toes; complete all reps on one leg or alternate."
+                               ],
+                      "verification":  "Extra unilateral quad and glute volume pushes lower-body hypertrophy past what 35 lb bilateral squats alone provide.",
+                      "elbowGuardrail":  "Option to rest dumbbell heads on front deltoids completely eliminates grip fatigue.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "hamstrings",
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hamstrings",
+                                              "Core"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Hip-Width Set",
+                                         "desc":  "Chest tall, neutral grip at sides"
+                                     },
+                                     {
+                                         "name":  "2.5s Step Back",
+                                         "desc":  "Control descent, soft knee tap"
+                                     },
+                                     {
+                                         "name":  "Front Heel Pull",
+                                         "desc":  "Drive straight up via lead leg"
+                                     }
+                                 ],
+                      "diagramType":  "bulgarian"
+                  },
+                  {
+                      "stepNum":  6,
+                      "isWarmup":  false,
+                      "title":  "Lying Dumbbell Hamstring Leg Curl (Direct Knee Flexion)",
+                      "sets":  3,
+                      "reps":  "12–15 reps",
+                      "restSec":  60,
+                      "defaultWeight":  20,
+                      "recommendedPair":  "15, 20, or 25 lb dumbbell",
+                      "tempo":  "1.5s Curl • 1s Peak Squeeze • 3s Lower",
+                      "cues":  [
+                                   "Lie face-down on a bench or mat and clamp one dumbbell securely between the arches of your feet.",
+                                   "Brace your abs and press your hips firmly into the floor/bench so your lower back never arches.",
+                                   "Curl the dumbbell toward your glutes, squeeze hamstrings hard for 1 second, and lower slowly over 3 seconds."
+                               ],
+                      "verification":  "Direct knee-flexion hamstring isolation hits the short head of the biceps femoris that RDLs miss.",
+                      "elbowGuardrail":  "Zero upper-body or grip involvement—forearms rest completely while legs work.",
+                      "primaryMuscles":  [
+                                             "hamstrings"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "glutes",
+                                               "calves"
+                                           ],
+                      "primaryLabels":  [
+                                            "Hamstrings (Biceps Femoris \u0026 Semitendinosus)"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Glutes",
+                                              "Gastrocnemius"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Arch Clamp",
+                                         "desc":  "Bell locked between feet, hips down"
+                                     },
+                                     {
+                                         "name":  "1s Top Curl",
+                                         "desc":  "Heels pull toward glutes, squeeze"
+                                     },
+                                     {
+                                         "name":  "3s Extension",
+                                         "desc":  "Resist gravity down, stop 2\" off floor"
+                                     }
+                                 ],
+                      "diagramType":  "hamstring_curl"
+                  },
+                  {
+                      "stepNum":  7,
+                      "isWarmup":  false,
+                      "title":  "Standing Single-Leg or Twin Dumbbell Calf Raise",
+                      "sets":  3,
+                      "reps":  "15–20 reps",
+                      "restSec":  60,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "1.5s Up • 2s Top Squeeze • 2s Lower",
+                      "cues":  [
+                                   "Hold 30–35 lb dumbbells at your sides (or hold one 35 lb dumbbell in one hand while balancing lightly on a wall for single-leg raises).",
+                                   "Rise high onto the ball of your big toe, holding peak contraction for a full 2 seconds.",
+                                   "Lower heels slowly over 2 seconds without bouncing off the floor."
+                               ],
+                      "verification":  "Deep burn across gastrocnemius and soleus by rep 15+ with zero ankle wobble.",
+                      "elbowGuardrail":  "Relaxed neutral hang with straight arms.",
+                      "primaryMuscles":  [
+                                             "calves"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "forearms"
+                                           ],
+                      "primaryLabels":  [
+                                            "Gastrocnemius \u0026 Soleus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Grip Stabilizers"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Flat Base",
+                                         "desc":  "Weight over big-toe mound"
+                                     },
+                                     {
+                                         "name":  "2s Peak Hold",
+                                         "desc":  "Full plantarflexion squeeze"
+                                     },
+                                     {
+                                         "name":  "2s Controlled Drop",
+                                         "desc":  "Smooth descent, no bounce"
+                                     }
+                                 ],
+                      "diagramType":  "calf_raise"
+                  }
+              ]
+}

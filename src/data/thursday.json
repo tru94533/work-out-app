@@ -1,0 +1,343 @@
+{
+    "id":  "thu",
+    "dayName":  "Thursday",
+    "dateOffset":  3,
+    "title":  "Upper Body B + Abs",
+    "subtitle":  "Close-Grip Press, Chest-Supported Row, Neutral Overhead Press, Cross-Body Curls, Overhead Triceps \u0026 Obliques",
+    "duration":  "55–60 min",
+    "isRest":  false,
+    "elbowFocus":  "Palms-facing neutral grip on close-grip presses, overhead presses, and cross-body hammer curls keeps the outer elbow 100% protected.",
+    "steps":  [
+                  {
+                      "stepNum":  1,
+                      "isWarmup":  true,
+                      "title":  "Thoracic Extension \u0026 Rotator Cuff Prep",
+                      "sets":  1,
+                      "reps":  "5 min continuous",
+                      "restSec":  0,
+                      "defaultWeight":  10,
+                      "recommendedPair":  "Bodyweight / 10 lb warm-up",
+                      "tempo":  "Controlled",
+                      "cues":  [
+                                   "Perform 10 wall slides with forearms sliding vertically up the wall to warm up upward scapular rotation.",
+                                   "Do 12 bent-over rear-delt flyes with 10 lb dumbbells to prime upper back posture.",
+                                   "Complete 10 light neutral-grip overhead presses with 10–15 lb dumbbells."
+                               ],
+                      "verification":  "Overhead reach feels smooth without lower-back arching or shoulder pinching.",
+                      "elbowGuardrail":  "Keep wrists straight and neutral during wall slides and light presses.",
+                      "primaryMuscles":  [
+                                             "delts",
+                                             "upperBack"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "triceps"
+                                           ],
+                      "primaryLabels":  [
+                                            "Deltoids",
+                                            "Rotator Cuff \u0026 Lower Traps"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Triceps"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "1. Wall Slides",
+                                         "desc":  "10 slow overhead reaches"
+                                     },
+                                     {
+                                         "name":  "2. Light Rear Flyes",
+                                         "desc":  "12 reps w/ 10 lb pair"
+                                     },
+                                     {
+                                         "name":  "3. Neutral Prime",
+                                         "desc":  "10 light overhead presses"
+                                     }
+                                 ],
+                      "diagramType":  "warmup_upper"
+                  },
+                  {
+                      "stepNum":  2,
+                      "isWarmup":  false,
+                      "title":  "Close-Grip Neutral Dumbbell Floor Press",
+                      "sets":  4,
+                      "reps":  "10–14 reps",
+                      "restSec":  90,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "3s Down • 1s Floor Pause • 1s Press",
+                      "cues":  [
+                                   "Lie on the floor holding dumbbells together (or 2 inches apart) with palms facing each other throughout the rep.",
+                                   "Keep elbows tucked close to your ribcage as you lower for 3 seconds until upper arms touch the floor.",
+                                   "Pause 1 second on the floor, then press straight up focusing on locking out hard through your triceps and inner chest."
+                               ],
+                      "verification":  "Heavy tricep and inner-chest overload with wrists stacked straight over forearms.",
+                      "elbowGuardrail":  "Neutral grip and tucked elbows remove lateral epicondyle torque.",
+                      "primaryMuscles":  [
+                                             "triceps",
+                                             "chest"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "delts"
+                                           ],
+                      "primaryLabels":  [
+                                            "Triceps Brachii",
+                                            "Inner Pectorals"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Deltoids"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Neutral Lockout",
+                                         "desc":  "Palms facing in, bells close"
+                                     },
+                                     {
+                                         "name":  "3s Tucked Lower",
+                                         "desc":  "Elbows graze ribs to floor"
+                                     },
+                                     {
+                                         "name":  "1s Pause \u0026 Press",
+                                         "desc":  "Dead-stop press to tricep lock"
+                                     }
+                                 ],
+                      "diagramType":  "floor_press"
+                  },
+                  {
+                      "stepNum":  3,
+                      "isWarmup":  false,
+                      "title":  "Chest-Supported or Bent-Over Dual Dumbbell Row",
+                      "sets":  4,
+                      "reps":  "12–15 reps",
+                      "restSec":  75,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "1s Row • 1.5s Peak Squeeze • 3s Lower",
+                      "cues":  [
+                                   "Rest chest against a 30–45° incline bench (or hinge torso flat with knees bent) holding dumbbells in a neutral grip.",
+                                   "Drive elbows back past your torso and squeeze shoulder blades together for 1.5 seconds at the top.",
+                                   "Lower for a full 3 seconds to full scapular stretch without letting shoulders round forward."
+                               ],
+                      "verification":  "Thick mid-back and lat contraction with zero lower-back momentum.",
+                      "elbowGuardrail":  "Neutral palms-facing grip keeps forearm extensors relaxed while overloading the upper back.",
+                      "primaryMuscles":  [
+                                             "upperBack",
+                                             "lats"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "delts",
+                                               "biceps"
+                                           ],
+                      "primaryLabels":  [
+                                            "Rhomboids \u0026 Mid/Lower Traps",
+                                            "Latissimus Dorsi"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Posterior Deltoids",
+                                              "Brachialis"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Dead Hang",
+                                         "desc":  "Flat spine, shoulders protract"
+                                     },
+                                     {
+                                         "name":  "1.5s Scap Squeeze",
+                                         "desc":  "Elbows drive past torso"
+                                     },
+                                     {
+                                         "name":  "3s Lower",
+                                         "desc":  "Slow release to full stretch"
+                                     }
+                                 ],
+                      "diagramType":  "incline_row"
+                  },
+                  {
+                      "stepNum":  4,
+                      "isWarmup":  false,
+                      "title":  "Seated or Standing Neutral-Grip Overhead Press",
+                      "sets":  3,
+                      "reps":  "10–14 reps",
+                      "restSec":  75,
+                      "defaultWeight":  25,
+                      "recommendedPair":  "20, 25, or 30 lb pairs",
+                      "tempo":  "1s Press • 0.5s Lockout • 3s Lower",
+                      "cues":  [
+                                   "Hold dumbbells at shoulder height with palms facing each other (neutral grip) and elbows tucked slightly forward.",
+                                   "Brace abs and glutes tightly so your ribcage stays stacked over your pelvis without leaning back.",
+                                   "Press both dumbbells straight overhead until biceps align near ears, then lower over a strict 3-second count."
+                               ],
+                      "verification":  "Strong anterior/medial delt and tricep lockout with zero lower-back hyperextension.",
+                      "elbowGuardrail":  "Palms-facing neutral press aligns the humerus and radius cleanly, avoiding outer-elbow stress.",
+                      "primaryMuscles":  [
+                                             "delts",
+                                             "triceps"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "upperBack",
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Anterior \u0026 Medial Delts",
+                                            "Triceps Brachii"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Upper Traps",
+                                              "Core Brace"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Neutral Rack",
+                                         "desc":  "Palms facing in, ribs locked down"
+                                     },
+                                     {
+                                         "name":  "Overhead Lockout",
+                                         "desc":  "Biceps by ears, no back arch"
+                                     },
+                                     {
+                                         "name":  "3s Descent",
+                                         "desc":  "Controlled lower to front delts"
+                                     }
+                                 ],
+                      "diagramType":  "overhead_press"
+                  },
+                  {
+                      "stepNum":  5,
+                      "isWarmup":  false,
+                      "title":  "Cross-Body Dumbbell Hammer Curl (Biceps \u0026 Brachialis)",
+                      "sets":  3,
+                      "reps":  "12–15 reps / arm",
+                      "restSec":  60,
+                      "defaultWeight":  20,
+                      "recommendedPair":  "15, 20, or 25 lb pairs",
+                      "tempo":  "1.5s Curl • 1s Squeeze • 3s Lower",
+                      "cues":  [
+                                   "Stand tall holding dumbbells at your sides with a neutral thumb-up grip.",
+                                   "Curl one dumbbell diagonally up across your chest toward the opposite shoulder while keeping your elbow pinned at your side.",
+                                   "Squeeze the bicep peak and brachialis for 1 second, lower for 3 seconds, and alternate arms."
+                               ],
+                      "verification":  "Thickens the outer/lower upper arm while keeping the wrist and lateral elbow in a zero-torque neutral track.",
+                      "elbowGuardrail":  "Cross-body neutral path is one of the safest possible bicep movements for healed tennis elbow.",
+                      "primaryMuscles":  [
+                                             "biceps",
+                                             "forearms"
+                                         ],
+                      "secondaryMuscles":  [
+
+                                           ],
+                      "primaryLabels":  [
+                                            "Brachialis \u0026 Biceps Brachii",
+                                            "Brachioradialis"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Core Anti-Rotation"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Neutral Side Hang",
+                                         "desc":  "Thumbs forward, elbow tucked"
+                                     },
+                                     {
+                                         "name":  "Cross-Chest Peak",
+                                         "desc":  "Curl toward opposite pec, 1s hold"
+                                     },
+                                     {
+                                         "name":  "3s Eccentric",
+                                         "desc":  "Controlled descent to side"
+                                     }
+                                 ],
+                      "diagramType":  "hammer_curl"
+                  },
+                  {
+                      "stepNum":  6,
+                      "isWarmup":  false,
+                      "title":  "Two-Hand Single Dumbbell Overhead Tricep Extension",
+                      "sets":  3,
+                      "reps":  "12–16 reps",
+                      "restSec":  60,
+                      "defaultWeight":  30,
+                      "recommendedPair":  "20, 25, 30, or 35 lb single dumbbell",
+                      "tempo":  "3s Stretch • 0.5s Pause • 1s Extend",
+                      "cues":  [
+                                   "Sit or stand tall cupping the inner plate of one 25–35 lb dumbbell with both palms (thumbs wrapped around handle).",
+                                   "Press overhead, keep elbows pointed forward (not flaring wide), and lower the weight behind your head over 3 seconds.",
+                                   "Feel a deep stretch in the long head of the triceps, then extend smoothly back to overhead lockout."
+                               ],
+                      "verification":  "Deep long-head tricep stretch and contraction using a single 30–35 lb dumbbell without awkward two-hand wrist twist.",
+                      "elbowGuardrail":  "Cupping the flat plate with both hands keeps wrists neutral; stop immediately or swap to close-grip floor press if elbow feels tight.",
+                      "primaryMuscles":  [
+                                             "triceps"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Triceps Brachii (Long Head Focus)"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Core Brace"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Plate Cradle",
+                                         "desc":  "Palms under top bell, ribs down"
+                                     },
+                                     {
+                                         "name":  "3s Behind-Head Drop",
+                                         "desc":  "Elbows forward, deep tricep stretch"
+                                     },
+                                     {
+                                         "name":  "Overhead Lock",
+                                         "desc":  "Extend triceps cleanly to top"
+                                     }
+                                 ],
+                      "diagramType":  "overhead_tricep"
+                  },
+                  {
+                      "stepNum":  7,
+                      "isWarmup":  false,
+                      "title":  "High-Plank Dumbbell Pull-Through (Abs \u0026 Obliques)",
+                      "sets":  3,
+                      "reps":  "10–14 pulls / side",
+                      "restSec":  60,
+                      "defaultWeight":  20,
+                      "recommendedPair":  "15, 20, or 25 lb dumbbell",
+                      "tempo":  "Controlled • Zero Hip Sway",
+                      "cues":  [
+                                   "Set up in a strong high plank with feet wider than shoulder-width and one dumbbell resting outside your left hand.",
+                                   "Reach your right hand underneath your torso, grab the dumbbell, and drag/pull it across to the right side.",
+                                   "Plant your right hand, brace glutes and obliques so your hips never twist or sag, and repeat with the left hand."
+                               ],
+                      "verification":  "Intense anti-rotation oblique and deep core tension without spinal flexion.",
+                      "elbowGuardrail":  "Brief, controlled pull with planted palms stacked under shoulders keeps elbows completely safe.",
+                      "primaryMuscles":  [
+                                             "abs"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "delts",
+                                               "chest"
+                                           ],
+                      "primaryLabels":  [
+                                            "Obliques \u0026 Transverse Abdominis",
+                                            "Rectus Abdominis"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Serratus \u0026 Anterior Delts"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Wide-Base Plank",
+                                         "desc":  "Hands under shoulders, glutes tight"
+                                     },
+                                     {
+                                         "name":  "Under-Body Reach",
+                                         "desc":  "Pull bell across, hips stay level"
+                                     },
+                                     {
+                                         "name":  "Re-Plant \u0026 Brace",
+                                         "desc":  "Lock plank 1s before next pull"
+                                     }
+                                 ],
+                      "diagramType":  "plank_pull"
+                  }
+              ]
+}

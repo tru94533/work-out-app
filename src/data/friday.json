@@ -1,0 +1,346 @@
+{
+    "id":  "fri",
+    "dayName":  "Friday",
+    "dateOffset":  4,
+    "title":  "Lower Body B",
+    "subtitle":  "Twin-Bell Front Squats, B-Stance RDLs, Step-Back/Walking Lunges, Hip Thrusts, Sumo Squats \u0026 Calves",
+    "duration":  "55–60 min",
+    "isRest":  false,
+    "elbowFocus":  "Resting dumbbell heads on front deltoids during front squats and lunges gives your grip and forearms a total break.",
+    "steps":  [
+                  {
+                      "stepNum":  1,
+                      "isWarmup":  true,
+                      "title":  "Glute Bridge \u0026 Dynamic Lunge Warm-Up",
+                      "sets":  1,
+                      "reps":  "5 min continuous",
+                      "restSec":  0,
+                      "defaultWeight":  10,
+                      "recommendedPair":  "Bodyweight",
+                      "tempo":  "Controlled",
+                      "cues":  [
+                                   "Perform 15 bodyweight glute bridges on the floor with a 2-second squeeze at the top.",
+                                   "Complete 8 bodyweight reverse lunges per side with upright posture.",
+                                   "Do 8 alternating bodyweight side/cossack squats to open adductors and hips."
+                               ],
+                      "verification":  "Glutes fire immediately on bridges and inner thighs/hips feel mobile for squats.",
+                      "elbowGuardrail":  "Bodyweight prep requires zero grip load.",
+                      "primaryMuscles":  [
+                                             "glutes",
+                                             "hamstrings"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "quads",
+                                               "adductors"
+                                           ],
+                      "primaryLabels":  [
+                                            "Gluteus Maximus",
+                                            "Hamstrings"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Quadriceps",
+                                              "Adductors"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "1. Glute Bridges",
+                                         "desc":  "15 reps w/ 2s top squeeze"
+                                     },
+                                     {
+                                         "name":  "2. Reverse Lunges",
+                                         "desc":  "8/side, smooth knee track"
+                                     },
+                                     {
+                                         "name":  "3. Adductor Openers",
+                                         "desc":  "8 side lunges, chest proud"
+                                     }
+                                 ],
+                      "diagramType":  "warmup_lower"
+                  },
+                  {
+                      "stepNum":  2,
+                      "isWarmup":  false,
+                      "title":  "Double-Dumbbell Front Rack Squat (50–70 lb Total Load)",
+                      "sets":  4,
+                      "reps":  "10–14 reps",
+                      "restSec":  90,
+                      "defaultWeight":  30,
+                      "recommendedPair":  "25, 30, or 35 lb pairs (50–70 lbs total)",
+                      "tempo":  "3s Down • 1s Bottom Pause • 1s Drive",
+                      "cues":  [
+                                   "Clean two dumbbells up to your shoulders, resting the back heads of the bells firmly on your front deltoids with elbows pointed forward.",
+                                   "Brace your upper back and core hard to keep your torso vertical as you squat down over 3 seconds.",
+                                   "Pause 1 second at parallel/below, then drive through mid-foot to stand."
+                               ],
+                      "verification":  "Using two 25–35 lb dumbbells doubles your squat load (50–70 lbs) while hammering quads and upper back.",
+                      "elbowGuardrail":  "Resting the bells on your shoulders takes tension off your grip and forearms.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "abs",
+                                               "upperBack"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Core",
+                                              "Thoracic Erectors"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Front Rack",
+                                         "desc":  "Bells rest on delts, elbows high"
+                                     },
+                                     {
+                                         "name":  "3s Vertical Drop",
+                                         "desc":  "Upright torso, 1s bottom pause"
+                                     },
+                                     {
+                                         "name":  "Quad Drive",
+                                         "desc":  "Stand tall without elbows dropping"
+                                     }
+                                 ],
+                      "diagramType":  "goblet_squat"
+                  },
+                  {
+                      "stepNum":  3,
+                      "isWarmup":  false,
+                      "title":  "B-Stance (Kickstand) Dumbbell Romanian Deadlift",
+                      "sets":  4,
+                      "reps":  "10–12 reps / leg",
+                      "restSec":  75,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "3s Hinge • 1s Stretch • 1s Stand",
+                      "cues":  [
+                                   "Place 80% of your weight on your front foot and set the back foot 6–8 inches behind on its toes like a kickstand.",
+                                   "Holding 30–35 lb dumbbells in front of thighs, push your hips straight back for 3 seconds keeping hips square.",
+                                   "Feel a deep, concentrated stretch in the lead hamstring and glute, pause 1 second, and stand tall."
+                               ],
+                      "verification":  "Single-leg hamstring overload makes 30–35 lb pairs feel dramatically heavier without grip failure.",
+                      "elbowGuardrail":  "Arms stay completely straight as relaxed hooks.",
+                      "primaryMuscles":  [
+                                             "hamstrings",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "upperBack",
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Hamstrings (Lead Leg)",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Spinal Erectors",
+                                              "Obliques"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Kickstand Setup",
+                                         "desc":  "80% load front leg, rear toes up"
+                                     },
+                                     {
+                                         "name":  "3s Hip Shift",
+                                         "desc":  "Push lead hip back, flat spine"
+                                     },
+                                     {
+                                         "name":  "1s Stretch \u0026 Rise",
+                                         "desc":  "Drive lead heel into floor"
+                                     }
+                                 ],
+                      "diagramType":  "rdl"
+                  },
+                  {
+                      "stepNum":  4,
+                      "isWarmup":  false,
+                      "title":  "Dumbbell Step-Back or Walking Lunge",
+                      "sets":  3,
+                      "reps":  "10–12 reps / leg",
+                      "restSec":  75,
+                      "defaultWeight":  25,
+                      "recommendedPair":  "20, 25, or 30 lb pairs",
+                      "tempo":  "2.5s Lower • 0.5s Tap • 1s Drive",
+                      "cues":  [
+                                   "Hold dumbbells at your sides (or racked on shoulders) and take controlled strides forward or backward.",
+                                   "Lower your rear knee smoothly until it kisses the floor while keeping your front shin near vertical.",
+                                   "Drive powerfully through your front foot into the next step."
+                               ],
+                      "verification":  "High-density quad and glute fatigue across every step.",
+                      "elbowGuardrail":  "Neutral grip at sides or shoulder rack protects wrists.",
+                      "primaryMuscles":  [
+                                             "quads",
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "hamstrings",
+                                               "calves"
+                                           ],
+                      "primaryLabels":  [
+                                            "Quadriceps",
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hamstrings",
+                                              "Calves"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Controlled Stride",
+                                         "desc":  "Hip-width track, chest upright"
+                                     },
+                                     {
+                                         "name":  "2.5s Knee Drop",
+                                         "desc":  "Rear knee kisses ground softly"
+                                     },
+                                     {
+                                         "name":  "Front Heel Drive",
+                                         "desc":  "Push through lead mid-foot"
+                                     }
+                                 ],
+                      "diagramType":  "bulgarian"
+                  },
+                  {
+                      "stepNum":  5,
+                      "isWarmup":  false,
+                      "title":  "Weighted Floor Hip Thrust / Glute Bridge",
+                      "sets":  3,
+                      "reps":  "15–20 reps",
+                      "restSec":  75,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "35 lb dumbbell (or twin 25–35 lb bells on hips)",
+                      "tempo":  "1s Drive • 2s Peak Hold • 2.5s Lower",
+                      "cues":  [
+                                   "Lie on your back with knees bent, feet planted hip-width, and place one 35 lb dumbbell (or two 25–35 lb bells) across your hip crease.",
+                                   "Press through heels to lift hips until shoulders, hips, and knees align, tucking pelvis slightly at top.",
+                                   "Hold peak glute contraction for 2 full seconds, then lower slowly over 2.5 seconds."
+                               ],
+                      "verification":  "Intense glute squeeze at lockout with zero lower-back arching.",
+                      "elbowGuardrail":  "Hands simply stabilize the bells on your hips—zero forearm tension.",
+                      "primaryMuscles":  [
+                                             "glutes"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "hamstrings",
+                                               "abs"
+                                           ],
+                      "primaryLabels":  [
+                                            "Gluteus Maximus"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hamstrings",
+                                              "Anterior Core"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Hip Load",
+                                         "desc":  "Bells cushioned on hip crease"
+                                     },
+                                     {
+                                         "name":  "2s Top Lock",
+                                         "desc":  "Posterior pelvic tilt, glutes tight"
+                                     },
+                                     {
+                                         "name":  "2.5s Lower",
+                                         "desc":  "Controlled touch down, repeat"
+                                     }
+                                 ],
+                      "diagramType":  "glute_bridge"
+                  },
+                  {
+                      "stepNum":  6,
+                      "isWarmup":  false,
+                      "title":  "Wide-Stance Dumbbell Sumo Squat (Adductors \u0026 Inner Quads)",
+                      "sets":  3,
+                      "reps":  "12–16 reps",
+                      "restSec":  60,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "30 or 35 lb dumbbell (held vertically with both hands)",
+                      "tempo":  "3s Down • 1s Bottom Pause • 1s Stand",
+                      "cues":  [
+                                   "Take a wide stance (1.5× shoulder width) with toes angled outward at 35–45°.",
+                                   "Hold one 35 lb dumbbell vertically between your legs with both hands wrapped around the top bell and arms straight.",
+                                   "Sit straight down between your heels over 3 seconds while pushing knees out in line with your toes, pause 1 second, and stand."
+                               ],
+                      "verification":  "Strong inner-thigh (adductor magnus), glute, and VMO quad engagement that rounds out total leg development.",
+                      "elbowGuardrail":  "Cupping the top plate with straight arms puts zero strain on wrists or elbows.",
+                      "primaryMuscles":  [
+                                             "adductors",
+                                             "quads"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "glutes"
+                                           ],
+                      "primaryLabels":  [
+                                            "Adductor Magnus (Inner Thigh)",
+                                            "Quadriceps (VMO)"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Gluteus Maximus"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Wide 40° Stance",
+                                         "desc":  "Toes out, bell held under top plate"
+                                     },
+                                     {
+                                         "name":  "3s Vertical Sink",
+                                         "desc":  "Knees track over toes, 1s pause"
+                                     },
+                                     {
+                                         "name":  "Adductor Squeeze",
+                                         "desc":  "Drive heels down, squeeze inner thighs"
+                                     }
+                                 ],
+                      "diagramType":  "sumo_squat"
+                  },
+                  {
+                      "stepNum":  7,
+                      "isWarmup":  false,
+                      "title":  "Seated or Standing Dumbbell Calf Raise",
+                      "sets":  3,
+                      "reps":  "15–20 reps",
+                      "restSec":  60,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "1.5s Up • 2s Top Squeeze • 2s Lower",
+                      "cues":  [
+                                   "Either sit on a bench/chair with 30–35 lb dumbbells resting vertically on your knees (for soleus focus) or stand holding your heaviest pair.",
+                                   "Drive high onto the balls of your feet, squeeze for 2 full seconds at peak height, and lower over 2 seconds."
+                               ],
+                      "verification":  "Complete lower-leg burn across soleus and gastrocnemius.",
+                      "elbowGuardrail":  "Resting bells on knees during seated raises gives arms 100% rest.",
+                      "primaryMuscles":  [
+                                             "calves"
+                                         ],
+                      "secondaryMuscles":  [
+
+                                           ],
+                      "primaryLabels":  [
+                                            "Soleus \u0026 Gastrocnemius"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Ankle Stabilizers"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Knee or Side Load",
+                                         "desc":  "Bells stacked over forefeet"
+                                     },
+                                     {
+                                         "name":  "2s Top Squeeze",
+                                         "desc":  "Full ankle plantarflexion hold"
+                                     },
+                                     {
+                                         "name":  "2s Controlled Drop",
+                                         "desc":  "Slow descent to full stretch"
+                                     }
+                                 ],
+                      "diagramType":  "calf_raise"
+                  }
+              ]
+}

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4-Week Training Progress</title>
+  <script src="assets/profile-store.js"></script>
+  <script src="assets/program-calendar.js"></script>
+  <script>
+    function hasCompletedIntakeProfile() {
+      try {
+        const activeProfile = ProfileStore.getActiveProfile();
+        if (!activeProfile) return false;
+        const storageKey = ProfileStore.getIntakeStorageKey(activeProfile.id);
+        const savedProfile = localStorage.getItem(storageKey);
+        if (!savedProfile) return false;
+        const profile = JSON.parse(savedProfile);
+        if (!ProgramCalendar.isBaselineComplete(profile)) return false;
+        if (ProgramCalendar.ensureStartDate(profile)) {
+          localStorage.setItem(storageKey, JSON.stringify(profile));
+        }
+        return true;
+      } catch (error) {
+        console.warn("Could not validate the intake profile.", error);
+        return false;
+      }
+    }
+
+    if (!hasCompletedIntakeProfile()) {
+      window.location.replace("intake.html");
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          },
+          colors: {
+            obsidian: "#09090b",
+            surface: "#121216",
+            panel: "#18181f",
+            borderDark: "#272732"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styling/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <header class="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-borderDark">
+      <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2">
+        <div class="flex items-start justify-between gap-2 min-w-0">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="programDateRange" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-xs font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                4-WEEK PROGRAM BLOCK
+              </span>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Progress dashboard
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white mt-0.5 truncate">
+              Training Progress
+            </h1>
+            <p class="hidden sm:block text-xs text-zinc-400 truncate">
+              Review workout completion and measurement trends across your four-week block.
+            </p>
+          </div>
+          <div class="flex flex-col items-end shrink-0 bg-panel border border-borderDark rounded-xl px-2.5 py-1.5">
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Logged sets</span>
+            <span id="headerLoggedSetPercent" class="font-mono text-xs sm:text-sm font-bold text-emerald-400 tabular-nums">0%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 bg-panel/90 border border-borderDark rounded-xl p-1.5 sm:px-3 sm:py-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <label for="profileSelector" class="sr-only">Active profile</label>
+            <select id="profileSelector" onchange="switchProfile(this.value)"
+              class="min-h-[36px] max-w-[150px] bg-obsidian border border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white focus:outline-none focus:border-sky-500">
+            </select>
+            <button type="button" onclick="createNewProfile()"
+              class="min-h-[36px] px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition whitespace-nowrap">
+              + Profile
+            </button>
+            <button type="button" onclick="deleteActiveProfile()" aria-label="Delete active profile" title="Delete active profile"
+              class="min-h-[36px] px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition whitespace-nowrap">
+              Delete
+            </button>
+            <a href="index.html"
+              class="min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition whitespace-nowrap">
+              Workouts
+            </a>
+            <a href="intake.html"
+              class="min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition whitespace-nowrap">
+              Measurements
+            </a>
+          </div>
+        </div>
+      </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <section class="bg-surface border border-borderDark rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-300">Four-week block</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Progress earned from logged sets</h2>
+          <p id="programStatus" class="text-sm text-zinc-300 mt-2"></p>
+        </div>
+        <div class="text-xs text-zinc-400 sm:text-right">
+          Past lifting sessions with no completed sets count as missed. Recovery days, optional walks, and future sessions are not counted.
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Logged sets due to date</span>
+          <span id="overallProgressPercent" class="font-mono text-lg font-bold text-emerald-300">0%</span>
+        </div>
+        <div class="h-3 overflow-hidden rounded-full bg-zinc-900 border border-zinc-800">
+          <div id="overallProgressBar" role="progressbar" aria-label="Overall logged set progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+            class="h-full bg-gradient-to-r from-sky-500 via-emerald-500 to-emerald-300 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-panel border border-zinc-800 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400">Sets completed</div>
+          <div id="overallSetCount" class="text-xl font-mono font-bold text-white mt-1">0 / 0</div>
+        </div>
+        <div class="bg-panel border border-zinc-800 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400">Sessions completed</div>
+          <div id="overallSessionCount" class="text-xl font-mono font-bold text-white mt-1">0 / 0</div>
+        </div>
+        <div class="bg-panel border border-zinc-800 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400">Program dates</div>
+          <div id="overallDateRange" class="text-sm font-mono font-bold text-white mt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-borderDark rounded-2xl p-4 sm:p-6 space-y-4" aria-labelledby="measurementProgressHeading">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <h2 id="measurementProgressHeading" class="text-base sm:text-lg font-extrabold text-white">Measurements progress</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Compare saved check-in snapshots over time. Save snapshots from Measurements to update this chart.</p>
+        </div>
+        <label for="measurementMetricSelector" class="text-xs font-semibold text-zinc-300">
+          Show measurement
+          <select id="measurementMetricSelector"
+            class="block mt-1 min-h-[40px] w-full sm:min-w-[220px] bg-obsidian border border-zinc-700 rounded-lg px-2.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+          </select>
+        </label>
+      </div>
+      <div id="measurementTrendSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      <div id="measurementTrendChart" class="space-y-3" role="list" aria-label="Measurement values across saved check-ins"></div>
+      <div id="measurementTrendScale" class="hidden flex items-center justify-between border-t border-zinc-800 pt-2 text-[10px] font-mono text-zinc-500"></div>
+      <div id="measurementTrendEmpty" class="hidden rounded-xl border border-zinc-800 bg-panel p-4 text-sm text-zinc-400">
+        <p>No saved check-in snapshots include this measurement yet.</p>
+        <a href="intake.html" class="inline-block mt-2 text-sky-300 hover:text-sky-200 underline underline-offset-2">Open Measurements to save a snapshot</a>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-borderDark rounded-2xl p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-white">Daily training record</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Choose a week to review each scheduled day. A session is complete only when all prescribed sets are checked off.</p>
+      </div>
+      <div id="progressWeekSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Select program week"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-zinc-800 pt-4">
+        <div>
+          <h3 id="selectedWeekHeading" class="text-base font-bold text-white"></h3>
+          <p id="selectedWeekSummary" class="text-xs text-zinc-400 mt-1"></p>
+        </div>
+        <div id="selectedWeekRange" class="text-xs font-mono text-sky-300"></div>
+      </div>
+      <div class="h-2 overflow-hidden rounded-full bg-zinc-900 border border-zinc-800">
+        <div id="selectedWeekProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div id="progressDays" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+      <div id="progressError" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200" role="alert"></div>
+    </section>
+  </main>
+
+  <script src="src/data/loader.js"></script>
+  <script>
+    (() => {
+      const activeProfile = ProfileStore.getActiveProfile();
+      const intakeRaw = activeProfile
+        ? localStorage.getItem(ProfileStore.getIntakeStorageKey(activeProfile.id))
+        : null;
+      const intakeState = intakeRaw ? JSON.parse(intakeRaw) : null;
+      const startDate = ProgramCalendar.getStartDate(intakeState);
+      const endDate = ProgramCalendar.addDays(startDate, 27);
+      const measurementSnapshots = Array.isArray(intakeState.snapshots) ? intakeState.snapshots : [];
+      const displayUnit = intakeState.unit === "metric" ? "metric" : "imperial";
+      let trainingDays = [];
+      let dayByOffset = new Map();
+      let workoutState = { logs: {} };
+      let selectedWeek = 1;
+      const measurementDefinitions = [
+        { key: "weight", label: "Bodyweight", type: "weight" },
+        { key: "targetWeight", label: "Target weight", type: "weight" },
+        { key: "height", label: "Height", type: "length" },
+        { key: "age", label: "Age", type: "age" },
+        { key: "neck", label: "Neck", type: "length" },
+        { key: "shoulders", label: "Shoulders", type: "length" },
+        { key: "chest", label: "Chest", type: "length" },
+        { key: "waist", label: "Waist", type: "length" },
+        { key: "navel", label: "Navel", type: "length" },
+        { key: "hips", label: "Hips", type: "length" },
+        { key: "armRelaxedL", label: "Left arm (relaxed)", type: "length" },
+        { key: "armRelaxedR", label: "Right arm (relaxed)", type: "length" },
+        { key: "armFlexedL", label: "Left arm (flexed)", type: "length" },
+        { key: "armFlexedR", label: "Right arm (flexed)", type: "length" },
+        { key: "forearmL", label: "Left forearm", type: "length" },
+        { key: "forearmR", label: "Right forearm", type: "length" },
+        { key: "thighL", label: "Left thigh", type: "length" },
+        { key: "thighR", label: "Right thigh", type: "length" },
+        { key: "calfL", label: "Left calf", type: "length" },
+        { key: "calfR", label: "Right calf", type: "length" }
+      ];
+
+      function getMeasurementUnit(type) {
+        if (type === "weight") return displayUnit === "metric" ? "kg" : "lbs";
+        if (type === "length") return displayUnit === "metric" ? "cm" : "in";
+        return "years";
+      }
+
+      function formatMeasurementValue(value, type) {
+        const formatted = Number(value).toLocaleString("en-US", {
+          maximumFractionDigits: type === "age" ? 0 : 1
+        });
+        return `${formatted} ${getMeasurementUnit(type)}`;
+      }
+
+      function getSnapshotMeasurement(snapshot, definition) {
+        const rawMetrics = snapshot.rawMetrics && typeof snapshot.rawMetrics === "object"
+          ? snapshot.rawMetrics
+          : {};
+        const legacyKey = { weight: "weight", waist: "waist", chest: "chest" }[definition.key];
+        const rawValue = rawMetrics[definition.key] !== undefined
+          ? rawMetrics[definition.key]
+          : legacyKey
+            ? snapshot[legacyKey]
+            : null;
+        if (rawValue === null || rawValue === undefined || rawValue === "") return null;
+
+        const value = Number(rawValue);
+        if (!Number.isFinite(value) || value <= 0) return null;
+
+        const sourceUnit = snapshot.unit === "metric" || snapshot.unit === "imperial"
+          ? snapshot.unit
+          : displayUnit;
+        if (definition.type === "age" || sourceUnit === displayUnit) return value;
+        if (definition.type === "weight") {
+          return sourceUnit === "metric" ? value * 2.20462262 : value * 0.45359237;
+        }
+        return sourceUnit === "metric" ? value / 2.54 : value * 2.54;
+      }
+
+      function getOrderedMeasurementPoints(definition) {
+        return measurementSnapshots
+          .filter(snapshot => snapshot && typeof snapshot === "object" && !Array.isArray(snapshot))
+          .map((snapshot, index) => {
+            const idTimestamp = Number(snapshot.id);
+            const dateTimestamp = Date.parse(snapshot.dateStr);
+            const timestamp = Number.isFinite(idTimestamp) && idTimestamp > 0
+              ? idTimestamp
+              : Number.isFinite(dateTimestamp)
+                ? dateTimestamp
+                : -index;
+            return {
+              snapshot,
+              index,
+              timestamp,
+              value: getSnapshotMeasurement(snapshot, definition)
+            };
+          })
+          .filter(point => point.value !== null)
+          .sort((a, b) => a.timestamp - b.timestamp || a.index - b.index);
+      }
+
+      function createMeasurementSummaryCard(label, value, detail) {
+        const card = document.createElement("div");
+        card.className = "bg-panel border border-zinc-800 rounded-xl p-3";
+        const heading = document.createElement("div");
+        heading.className = "text-[11px] uppercase tracking-wider text-zinc-400";
+        heading.textContent = label;
+        const valueElement = document.createElement("div");
+        valueElement.className = "text-lg font-mono font-bold text-white mt-1";
+        valueElement.textContent = value;
+        card.append(heading, valueElement);
+        if (detail) {
+          const detailElement = document.createElement("div");
+          detailElement.className = "text-[11px] text-zinc-500 mt-1";
+          detailElement.textContent = detail;
+          card.appendChild(detailElement);
+        }
+        return card;
+      }
+
+      function getRelativeBarWidth(value, minimum, maximum) {
+        const padding = (maximum - minimum) * 0.08 || Math.max(maximum * 0.08, 0.1);
+        const scaleMinimum = Math.max(0, minimum - padding);
+        const scaleMaximum = maximum + padding;
+        return Math.max(2, Math.min(100, ((value - scaleMinimum) / (scaleMaximum - scaleMinimum)) * 100));
+      }
+
+      function renderAllMeasurementProgress() {
+        const summary = document.getElementById("measurementTrendSummary");
+        const chart = document.getElementById("measurementTrendChart");
+        const scale = document.getElementById("measurementTrendScale");
+        const empty = document.getElementById("measurementTrendEmpty");
+        const series = measurementDefinitions.map(definition => ({
+          definition,
+          points: getOrderedMeasurementPoints(definition)
+        }));
+        const metricsWithData = series.filter(item => item.points.length > 0).length;
+        const validSnapshots = measurementSnapshots.filter(snapshot =>
+          snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)
+        ).length;
+
+        summary.replaceChildren(
+          createMeasurementSummaryCard("Measurements with data", `${metricsWithData} / ${measurementDefinitions.length}`, "Across saved check-ins"),
+          createMeasurementSummaryCard("Saved snapshots", String(validSnapshots), "For the active profile"),
+          createMeasurementSummaryCard("Displayed units", displayUnit === "metric" ? "kg / cm" : "lbs / in", "Converted to profile units")
+        );
+        chart.replaceChildren();
+        chart.className = "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3";
+        chart.setAttribute("aria-label", "Baseline-to-latest comparison for all measurements");
+        scale.classList.add("hidden");
+        empty.querySelector("p").textContent = "No saved check-in snapshots include measurement data yet.";
+        empty.classList.toggle("hidden", metricsWithData > 0);
+
+        series.forEach(({ definition, points }) => {
+          const card = document.createElement("article");
+          card.className = "rounded-xl border border-zinc-800 bg-panel p-3 space-y-3";
+          card.setAttribute("role", "listitem");
+
+          const heading = document.createElement("div");
+          heading.className = "flex items-start justify-between gap-2";
+          const title = document.createElement("h3");
+          title.className = "text-xs font-bold text-white";
+          title.textContent = `${definition.label} (${getMeasurementUnit(definition.type)})`;
+          heading.appendChild(title);
+
+          if (points.length > 1) {
+            const first = points[0].value;
+            const latest = points[points.length - 1].value;
+            const difference = latest - first;
+            const change = document.createElement("span");
+            change.className = "shrink-0 text-[10px] font-mono text-sky-300";
+            change.textContent = `${difference > 0 ? "+" : ""}${formatMeasurementValue(difference, definition.type)}`;
+            heading.appendChild(change);
+          }
+          card.appendChild(heading);
+
+          if (points.length === 0) {
+            const noData = document.createElement("p");
+            noData.className = "text-[11px] text-zinc-500";
+            noData.textContent = "No saved values";
+            card.appendChild(noData);
+            chart.appendChild(card);
+            return;
+          }
+
+          const firstPoint = points[0];
+          const latestPoint = points[points.length - 1];
+          const values = [firstPoint.value, latestPoint.value];
+          const minimum = Math.min(...values);
+          const maximum = Math.max(...values);
+          const rows = [
+            { label: "Baseline", point: firstPoint },
+            { label: "Latest", point: latestPoint }
+          ];
+          rows.forEach(({ label, point }) => {
+            const row = document.createElement("div");
+            row.className = "grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-2";
+            const rowLabel = document.createElement("span");
+            rowLabel.className = "text-[10px] text-zinc-500";
+            rowLabel.textContent = label;
+            const track = document.createElement("div");
+            track.className = "h-2.5 overflow-hidden rounded-full bg-zinc-900 border border-zinc-800";
+            track.setAttribute("aria-hidden", "true");
+            const bar = document.createElement("div");
+            bar.className = "h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400";
+            bar.style.width = `${getRelativeBarWidth(point.value, minimum, maximum)}%`;
+            track.appendChild(bar);
+            const value = document.createElement("span");
+            value.className = "text-[10px] font-mono font-bold text-zinc-200";
+            value.textContent = formatMeasurementValue(point.value, definition.type);
+            row.append(rowLabel, track, value);
+            card.appendChild(row);
+          });
+
+          const pointDate = document.createElement("p");
+          pointDate.className = "text-[10px] text-zinc-500";
+          pointDate.textContent = `${firstPoint.snapshot.dateStr || "Baseline"} to ${latestPoint.snapshot.dateStr || "Latest"}`;
+          card.appendChild(pointDate);
+          chart.appendChild(card);
+        });
+
+        scale.textContent = "Each card compares its earliest and latest saved values. Changes are relative; measurement units match the active profile.";
+        scale.classList.remove("hidden");
+      }
+
+      function renderMeasurementProgress(selectedKey) {
+        const selector = document.getElementById("measurementMetricSelector");
+        const summary = document.getElementById("measurementTrendSummary");
+        const chart = document.getElementById("measurementTrendChart");
+        const scale = document.getElementById("measurementTrendScale");
+        const empty = document.getElementById("measurementTrendEmpty");
+        if (selectedKey === "all") {
+          selector.value = "all";
+          renderAllMeasurementProgress();
+          return;
+        }
+
+        const definition = measurementDefinitions.find(metric => metric.key === selectedKey) || measurementDefinitions[0];
+        const points = getOrderedMeasurementPoints(definition);
+
+        selector.value = definition.key;
+        summary.replaceChildren();
+        chart.replaceChildren();
+        chart.className = "space-y-3";
+        chart.setAttribute("aria-label", "Measurement values across saved check-ins");
+        scale.classList.add("hidden");
+        empty.querySelector("p").textContent = "No saved check-in snapshots include this measurement yet.";
+        empty.classList.toggle("hidden", points.length > 0);
+
+        if (points.length === 0) return;
+
+        const firstPoint = points[0];
+        const latestPoint = points[points.length - 1];
+        const difference = latestPoint.value - firstPoint.value;
+        const percentChange = firstPoint.value ? (difference / firstPoint.value) * 100 : 0;
+        const deltaPrefix = difference > 0 ? "+" : "";
+        const changeText = points.length > 1
+          ? `${deltaPrefix}${formatMeasurementValue(difference, definition.type)}`
+          : "Need another snapshot";
+        const changeDetail = points.length > 1
+          ? `${deltaPrefix}${percentChange.toFixed(1)}% from baseline`
+          : "Save another check-in to compare";
+
+        summary.append(
+          createMeasurementSummaryCard("Baseline", formatMeasurementValue(firstPoint.value, definition.type), firstPoint.snapshot.label || "First saved check-in"),
+          createMeasurementSummaryCard("Latest", formatMeasurementValue(latestPoint.value, definition.type), latestPoint.snapshot.label || "Most recent saved check-in"),
+          createMeasurementSummaryCard("Change", changeText, changeDetail)
+        );
+
+        const values = points.map(point => point.value);
+        const minimum = Math.min(...values);
+        const maximum = Math.max(...values);
+        const padding = (maximum - minimum) * 0.08 || Math.max(maximum * 0.08, 0.1);
+        const scaleMinimum = Math.max(0, minimum - padding);
+        const scaleMaximum = maximum + padding;
+        points.forEach((point, index) => {
+          const row = document.createElement("div");
+          row.className = "grid grid-cols-1 sm:grid-cols-[minmax(120px,1fr)_minmax(0,2fr)_auto] items-center gap-2 sm:gap-4";
+          row.setAttribute("role", "listitem");
+
+          const pointInfo = document.createElement("div");
+          pointInfo.className = "min-w-0";
+          const pointLabel = document.createElement("div");
+          pointLabel.className = "text-xs font-semibold text-white truncate";
+          pointLabel.textContent = point.snapshot.label || `Check-in ${index + 1}`;
+          const pointDate = document.createElement("div");
+          pointDate.className = "text-[10px] font-mono text-zinc-500 mt-0.5";
+          pointDate.textContent = point.snapshot.dateStr || "";
+          pointInfo.append(pointLabel, pointDate);
+
+          const track = document.createElement("div");
+          track.className = "h-3 overflow-hidden rounded-full bg-zinc-900 border border-zinc-800";
+          track.setAttribute("aria-hidden", "true");
+          const bar = document.createElement("div");
+          const barWidth = Math.max(2, Math.min(100, ((point.value - scaleMinimum) / (scaleMaximum - scaleMinimum)) * 100));
+          bar.className = "h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400";
+          bar.style.width = `${barWidth}%`;
+          track.appendChild(bar);
+
+          const pointValue = document.createElement("div");
+          pointValue.className = "text-xs font-mono font-bold text-white sm:text-right";
+          pointValue.textContent = formatMeasurementValue(point.value, definition.type);
+          const baselineDelta = point.value - firstPoint.value;
+          if (index > 0) {
+            const delta = document.createElement("span");
+            delta.className = "block text-[10px] font-normal text-zinc-400";
+            delta.textContent = `${baselineDelta > 0 ? "+" : ""}${formatMeasurementValue(baselineDelta, definition.type)} vs baseline`;
+            pointValue.appendChild(delta);
+          }
+
+          row.append(pointInfo, track, pointValue);
+          chart.appendChild(row);
+        });
+
+        scale.textContent = `Relative scale: ${formatMeasurementValue(scaleMinimum, definition.type)} to ${formatMeasurementValue(scaleMaximum, definition.type)} • ${points.length} saved ${points.length === 1 ? "snapshot" : "snapshots"}`;
+        scale.classList.remove("hidden");
+      }
+
+      function initializeMeasurementProgress() {
+        const selector = document.getElementById("measurementMetricSelector");
+        const allOption = document.createElement("option");
+        allOption.value = "all";
+        allOption.textContent = "All measurements";
+        selector.appendChild(allOption);
+        measurementDefinitions.forEach(definition => {
+          const option = document.createElement("option");
+          option.value = definition.key;
+          option.textContent = `${definition.label} (${getMeasurementUnit(definition.type)})`;
+          selector.appendChild(option);
+        });
+        selector.addEventListener("change", () => renderMeasurementProgress(selector.value));
+        renderMeasurementProgress(measurementDefinitions[0].key);
+      }
+
+      function loadWorkoutState() {
+        const raw = localStorage.getItem(ProfileStore.getWorkoutStorageKey(activeProfile.id));
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Saved workout data is not a valid object.");
+        }
+        if (parsed.logs !== undefined && (!parsed.logs || typeof parsed.logs !== "object" || Array.isArray(parsed.logs))) {
+          throw new Error("Saved workout logs are not in the expected format.");
+        }
+        workoutState = { logs: parsed.logs || {} };
+      }
+
+      function getSessionStats(weekId, day) {
+        const totalSets = day.steps.reduce((sum, step) => sum + step.sets, 0);
+        let completedSets = 0;
+        day.steps.forEach(step => {
+          const log = workoutState.logs[`w${weekId}_${day.id}_s${step.stepNum}`];
+          if (!log || !Array.isArray(log.completed)) return;
+          for (let setIndex = 0; setIndex < step.sets; setIndex += 1) {
+            if (log.completed[setIndex] === true) completedSets += 1;
+          }
+        });
+        return { totalSets, completedSets };
+      }
+
+      function getDayState(date, day, stats) {
+        if (!day || day.isRest) {
+          return {
+            label: day ? "Recovery" : "Rest",
+            description: day ? day.title : "Rest day",
+            style: "border-zinc-800 bg-panel text-zinc-300"
+          };
+        }
+
+        const dayKey = ProgramCalendar.formatDateKey(date);
+        const todayKey = ProgramCalendar.formatDateKey(new Date());
+        if (dayKey > todayKey) {
+          return { label: "Upcoming", description: "Not due yet", style: "border-zinc-800 bg-panel text-zinc-300" };
+        }
+        if (stats.completedSets === stats.totalSets) {
+          return { label: "Complete", description: "All prescribed sets logged", style: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" };
+        }
+        if (stats.completedSets > 0) {
+          return {
+            label: dayKey === todayKey ? "In progress" : "Partial",
+            description: `${stats.completedSets} of ${stats.totalSets} sets logged`,
+            style: "border-amber-500/40 bg-amber-500/10 text-amber-200"
+          };
+        }
+        if (dayKey === todayKey) {
+          return { label: "Today", description: "No sets logged yet", style: "border-sky-500/40 bg-sky-500/10 text-sky-200" };
+        }
+        return { label: "Missed", description: "No completed sets were logged", style: "border-rose-500/40 bg-rose-500/10 text-rose-200" };
+      }
+
+      function getWeekSessions(weekId) {
+        const range = ProgramCalendar.getWeekRange(startDate, weekId);
+        const sessions = [];
+        for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+          const date = ProgramCalendar.addDays(range.start, dayIndex);
+          const weekdayOffset = ProgramCalendar.getWeekdayOffset(date);
+          const day = dayByOffset.get(weekdayOffset) || null;
+          if (day && !day.isRest) {
+            sessions.push({ date, day, stats: getSessionStats(weekId, day) });
+          }
+        }
+        return { range, sessions };
+      }
+
+      function getProgressThroughToday() {
+        let dueSets = 0;
+        let completedSets = 0;
+        let dueSessions = 0;
+        let completedSessions = 0;
+        const todayKey = ProgramCalendar.formatDateKey(new Date());
+
+        for (let weekId = 1; weekId <= 4; weekId += 1) {
+          const { sessions } = getWeekSessions(weekId);
+          sessions.forEach(session => {
+            if (ProgramCalendar.formatDateKey(session.date) > todayKey) return;
+            dueSets += session.stats.totalSets;
+            completedSets += session.stats.completedSets;
+            dueSessions += 1;
+            if (session.stats.completedSets === session.stats.totalSets) completedSessions += 1;
+          });
+        }
+        return { dueSets, completedSets, dueSessions, completedSessions };
+      }
+
+      function getProgramStatus() {
+        const todayKey = ProgramCalendar.formatDateKey(new Date());
+        const startKey = ProgramCalendar.formatDateKey(startDate);
+        const endKey = ProgramCalendar.formatDateKey(endDate);
+        if (todayKey < startKey) return `Starts ${ProgramCalendar.formatLongDate(startDate)}.`;
+        if (todayKey > endKey) return `Four-week block ended ${ProgramCalendar.formatLongDate(endDate)}. This is your final recorded progress.`;
+
+        let dayNumber = 1;
+        while (
+          dayNumber < 28 &&
+          ProgramCalendar.formatDateKey(ProgramCalendar.addDays(startDate, dayNumber - 1)) !== todayKey
+        ) {
+          dayNumber += 1;
+        }
+        const weekNumber = Math.ceil(dayNumber / 7);
+        return `Week ${weekNumber} of 4 • Program day ${dayNumber} of 28. Upcoming sessions are excluded until their date.`;
+      }
+
+      function renderOverallProgress() {
+        const progress = getProgressThroughToday();
+        const percent = progress.dueSets
+          ? Math.round((progress.completedSets / progress.dueSets) * 100)
+          : 0;
+        const range = ProgramCalendar.formatDateRange(startDate, endDate);
+        document.getElementById("programDateRange").textContent = `4-WEEK BLOCK • ${range}`;
+        document.title = `Training Progress | ${range}`;
+        document.getElementById("programStatus").textContent = getProgramStatus();
+        document.getElementById("overallProgressPercent").textContent = `${percent}%`;
+        document.getElementById("headerLoggedSetPercent").textContent = `${percent}%`;
+        const bar = document.getElementById("overallProgressBar");
+        bar.style.width = `${percent}%`;
+        bar.setAttribute("aria-valuenow", String(percent));
+        document.getElementById("overallSetCount").textContent = `${progress.completedSets} / ${progress.dueSets}`;
+        document.getElementById("overallSessionCount").textContent = `${progress.completedSessions} / ${progress.dueSessions}`;
+        document.getElementById("overallDateRange").textContent = range;
+      }
+
+      function renderWeekSelector() {
+        const container = document.getElementById("progressWeekSelector");
+        container.innerHTML = [1, 2, 3, 4].map(weekId => {
+          const range = ProgramCalendar.getWeekRange(startDate, weekId);
+          const isSelected = weekId === selectedWeek;
+          return `
+            <button type="button" onclick="selectProgressWeek(${weekId})" aria-pressed="${isSelected}"
+              class="text-left p-3 rounded-xl border transition ${isSelected
+                ? "bg-sky-500/15 border-sky-500/60 text-white"
+                : "bg-panel border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"}">
+              <span class="block text-xs font-bold">Week ${weekId}</span>
+              <span class="block text-[11px] font-mono mt-1">${ProgramCalendar.formatDateRange(range.start, range.end)}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderSelectedWeek() {
+        const { range, sessions } = getWeekSessions(selectedWeek);
+        const dueSessions = sessions.filter(session =>
+          ProgramCalendar.formatDateKey(session.date) <= ProgramCalendar.formatDateKey(new Date())
+        );
+        const dueSets = dueSessions.reduce((sum, session) => sum + session.stats.totalSets, 0);
+        const completedSets = dueSessions.reduce((sum, session) => sum + session.stats.completedSets, 0);
+        const completedSessions = dueSessions.filter(session =>
+          session.stats.completedSets === session.stats.totalSets
+        ).length;
+        const percent = dueSets ? Math.round((completedSets / dueSets) * 100) : 0;
+
+        document.getElementById("selectedWeekHeading").textContent = `Week ${selectedWeek}`;
+        document.getElementById("selectedWeekRange").textContent = ProgramCalendar.formatDateRange(range.start, range.end);
+        document.getElementById("selectedWeekSummary").textContent =
+          `${completedSessions} of ${dueSessions.length} due lifting sessions complete • ${completedSets} of ${dueSets} due sets logged`;
+        document.getElementById("selectedWeekProgressBar").style.width = `${percent}%`;
+
+        const dayCards = [];
+        for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+          const date = ProgramCalendar.addDays(range.start, dayIndex);
+          const weekdayOffset = ProgramCalendar.getWeekdayOffset(date);
+          const day = dayByOffset.get(weekdayOffset) || null;
+          const dateLabel = ProgramCalendar.formatWeekdayDate(date);
+
+          if (!day || day.isRest) {
+            const details = getDayState(date, day, null);
+            dayCards.push(`
+              <article class="rounded-xl border ${details.style} p-3 min-h-[130px]">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-mono text-zinc-400">${dateLabel}</div>
+                    <h4 class="text-sm font-bold mt-1">${details.description}</h4>
+                  </div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider">${details.label}</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-3">${day ? "Recovery is not counted as a lifting session." : "No lifting session scheduled."}</p>
+              </article>
+            `);
+            continue;
+          }
+
+          const stats = getSessionStats(selectedWeek, day);
+          const details = getDayState(date, day, stats);
+          dayCards.push(`
+            <article class="rounded-xl border ${details.style} p-3 min-h-[130px] flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-mono text-zinc-400">${dateLabel}</div>
+                  <h4 class="text-sm font-bold text-white mt-1">${day.title}</h4>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-right">${details.label}</span>
+              </div>
+              <p class="text-xs mt-2">${details.description}</p>
+              <div class="mt-auto pt-3 flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span>${stats.completedSets} / ${stats.totalSets} sets</span>
+                <a href="index.html?week=${selectedWeek}&amp;day=${day.id}" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">Open workout</a>
+              </div>
+            </article>
+          `);
+        }
+        document.getElementById("progressDays").innerHTML = dayCards.join("");
+        renderWeekSelector();
+      }
+
+      window.selectProgressWeek = function (weekId) {
+        if (![1, 2, 3, 4].includes(weekId)) {
+          throw new Error("Select a program week from 1 to 4.");
+        }
+        selectedWeek = weekId;
+        renderSelectedWeek();
+      };
+
+      function initializeProgress() {
+        renderProfileSelector("profileSelector");
+        try {
+          initializeMeasurementProgress();
+          loadWorkoutState();
+          const todayKey = ProgramCalendar.formatDateKey(new Date());
+          for (let weekId = 1; weekId <= 4; weekId += 1) {
+            const range = ProgramCalendar.getWeekRange(startDate, weekId);
+            if (todayKey >= ProgramCalendar.formatDateKey(range.start) &&
+                todayKey <= ProgramCalendar.formatDateKey(range.end)) {
+              selectedWeek = weekId;
+              break;
+            }
+            if (todayKey > ProgramCalendar.formatDateKey(range.end)) selectedWeek = weekId;
+          }
+          renderOverallProgress();
+          renderSelectedWeek();
+        } catch (error) {
+          console.error("Could not render workout progress.", error);
+          const errorElement = document.getElementById("progressError");
+          errorElement.textContent = `Progress could not be loaded: ${error.message}`;
+          errorElement.classList.remove("hidden");
+        }
+      }
+
+      window.dayDataReady.then(dayData => {
+        if (!dayData) return;
+        trainingDays = dayData.slice(0, 5);
+        dayByOffset = new Map(trainingDays.map(day => [day.dateOffset, day]));
+        if (document.readyState === "loading") {
+          window.addEventListener("DOMContentLoaded", initializeProgress, { once: true });
+        } else {
+          initializeProgress();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

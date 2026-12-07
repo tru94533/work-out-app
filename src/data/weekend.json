@@ -1,0 +1,24 @@
+{
+    "id":  "weekend",
+    "dayName":  "Sat \u0026 Sun",
+    "dateOffset":  5,
+    "title":  "Weekend Rest \u0026 Supercompensation",
+    "subtitle":  "48-Hour Full Recovery Window Before Monday\u0027s Progression",
+    "duration":  "Full Rest",
+    "isRest":  true,
+    "elbowFocus":  "Complete rest from gripping/lifting allows collagen synthesis and tendon recovery.",
+    "recoveryChecklist":  [
+                              {
+                                  "title":  "48-Hour Muscle \u0026 Tendon Supercompensation",
+                                  "detail":  "Muscle hypertrophy and connective tissue remodeling occur during recovery—take both Saturday and Sunday off from resistance training."
+                              },
+                              {
+                                  "title":  "Sleep \u0026 Protein Consistency",
+                                  "detail":  "Aim for 7.5–9 hours of sleep per night and keep daily protein consistent even on rest days."
+                              },
+                              {
+                                  "title":  "Review Week Logs for Monday",
+                                  "detail":  "Check which exercises hit the top of your rep range cleanly this week so you know where to add reps or +5 lbs on Monday."
+                              }
+                          ]
+}

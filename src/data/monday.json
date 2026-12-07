@@ -1,0 +1,348 @@
+{
+    "id":  "mon",
+    "dayName":  "Monday",
+    "dateOffset":  0,
+    "title":  "Upper Body A + Abs",
+    "subtitle":  "Floor Press, Unilateral Row, Lateral Delts, Neutral Skull Crushers, Hammer Curls \u0026 Dead Bugs",
+    "duration":  "55–60 min",
+    "isRest":  false,
+    "elbowFocus":  "45° wrist angle on presses, palms-facing neutral grip on floor skull crushers \u0026 hammer curls to unload the lateral epicondyle.",
+    "steps":  [
+                  {
+                      "stepNum":  1,
+                      "isWarmup":  true,
+                      "title":  "Upper Joint, Scapular \u0026 Forearm Prep",
+                      "sets":  1,
+                      "reps":  "5 min continuous",
+                      "restSec":  0,
+                      "defaultWeight":  10,
+                      "recommendedPair":  "Bodyweight / 10 lb warm-up",
+                      "tempo":  "Smooth \u0026 Controlled",
+                      "cues":  [
+                                   "Perform 10 forward and 10 backward controlled arm circles with ribs tucked down.",
+                                   "Complete 10 scapular push-ups (protracting and retracting shoulder blades with straight elbows).",
+                                   "Do 15 seconds of gentle wrist mobility without forcing deep palm-down stretch into the outer elbow.",
+                                   "Finish with 1 light warm-up set of 12 floor presses using your 10 or 15 lb pair."
+                               ],
+                      "verification":  "Shoulders feel lubricated, scapulae glide smoothly, and lateral elbow feels completely warm and quiet.",
+                      "elbowGuardrail":  "Never yank fingers backward into aggressive wrist extension during warm-up.",
+                      "primaryMuscles":  [
+                                             "delts",
+                                             "upperBack"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "chest",
+                                               "forearms"
+                                           ],
+                      "primaryLabels":  [
+                                            "Anterior/Medial Delts",
+                                            "Scapular Stabilizers"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Pectorals",
+                                              "Forearm Flexors"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "1. Arm Circles",
+                                         "desc":  "10 fwd / 10 back, ribs down"
+                                     },
+                                     {
+                                         "name":  "2. Scap Push-Ups",
+                                         "desc":  "Lock elbows, glide blades"
+                                     },
+                                     {
+                                         "name":  "3. Light Prime",
+                                         "desc":  "12 slow reps w/ 10–15 lb pair"
+                                     }
+                                 ],
+                      "diagramType":  "warmup_upper"
+                  },
+                  {
+                      "stepNum":  2,
+                      "isWarmup":  false,
+                      "title":  "Dumbbell Floor Press (45° Neutral-Angled Grip)",
+                      "sets":  4,
+                      "reps":  "10–14 reps",
+                      "restSec":  90,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb pairs",
+                      "tempo":  "3s Down • 1s Floor Pause • 1s Press",
+                      "cues":  [
+                                   "Lie flat on the floor with knees bent, feet planted, and upper back braced into the ground.",
+                                   "Hold dumbbells with palms rotated ~45 degrees inward so wrists stay stacked directly over forearms.",
+                                   "Lower both weights for a strict 3-second count until triceps/elbows lightly touch the floor—zero bounce.",
+                                   "Pause dead-still for 1 full second to kill momentum, then press smoothly to lockout."
+                               ],
+                      "verification":  "Wrists remain neutral (never bent backward) and triceps touch the floor softly without jarring the elbow.",
+                      "elbowGuardrail":  "45° elbow tuck and floor stop prevent bottom-range shoulder/elbow hyperextension.",
+                      "primaryMuscles":  [
+                                             "chest",
+                                             "triceps"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "delts"
+                                           ],
+                      "primaryLabels":  [
+                                            "Pectoralis Major",
+                                            "Triceps Brachii"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Deltoids"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Start (Lockout)",
+                                         "desc":  "45° palm angle, wrists stacked"
+                                     },
+                                     {
+                                         "name":  "Bottom (1s Pause)",
+                                         "desc":  "Triceps kiss floor, zero bounce"
+                                     },
+                                     {
+                                         "name":  "Drive Up",
+                                         "desc":  "Press evenly, keep ribs pinned"
+                                     }
+                                 ],
+                      "diagramType":  "floor_press"
+                  },
+                  {
+                      "stepNum":  3,
+                      "isWarmup":  false,
+                      "title":  "Single-Arm Dumbbell Row (Hip-Pocket Path)",
+                      "sets":  4,
+                      "reps":  "10–14 reps / arm",
+                      "restSec":  75,
+                      "defaultWeight":  35,
+                      "recommendedPair":  "25, 30, or 35 lb dumbbell",
+                      "tempo":  "1s Pull • 1s Squeeze • 3s Lower",
+                      "cues":  [
+                                   "Brace non-working hand and knee on a sturdy bench or couch edge with spine flat and parallel to the floor.",
+                                   "Hold the dumbbell in a neutral (palm-in) grip; avoid death-gripping with your index finger.",
+                                   "Drive your elbow back toward your hip pocket rather than straight up to the armpit to bias lats.",
+                                   "Hold the top contraction for 1 second, then lower under control for 3 seconds to full scapular stretch."
+                               ],
+                      "verification":  "Torso stays square without twisting and forearm extensor tension remains minimal throughout the set.",
+                      "elbowGuardrail":  "Pulling toward the hip reduces elbow flexion torque and protects the outer elbow.",
+                      "primaryMuscles":  [
+                                             "lats",
+                                             "upperBack"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "biceps",
+                                               "delts"
+                                           ],
+                      "primaryLabels":  [
+                                            "Latissimus Dorsi",
+                                            "Rhomboids \u0026 Mid-Traps"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Rear Delts",
+                                              "Brachialis"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Stretch",
+                                         "desc":  "Flat spine, shoulder blade protracts"
+                                     },
+                                     {
+                                         "name":  "Hip Pull (1s Hold)",
+                                         "desc":  "Elbow drives to hip pocket"
+                                     },
+                                     {
+                                         "name":  "3s Eccentric",
+                                         "desc":  "Controlled descent, no torso twist"
+                                     }
+                                 ],
+                      "diagramType":  "single_row"
+                  },
+                  {
+                      "stepNum":  4,
+                      "isWarmup":  false,
+                      "title":  "Strict Dumbbell Lateral Raise",
+                      "sets":  4,
+                      "reps":  "12–18 reps",
+                      "restSec":  60,
+                      "defaultWeight":  15,
+                      "recommendedPair":  "10 or 15 lb pairs",
+                      "tempo":  "1.5s Raise • 0.5s Hold • 3s Lower",
+                      "cues":  [
+                                   "Stand tall holding 10 or 15 lb dumbbells at your sides with a fixed 15–20° bend in your elbows.",
+                                   "Lead with your elbows and raise the weights out in the scapular plane to shoulder height.",
+                                   "Keep thumbs level or slightly higher than pinkies—avoid pouring-pitcher internal rotation.",
+                                   "Lower over a slow 3-second count, stopping 2 inches off your thighs to keep constant tension."
+                               ],
+                      "verification":  "Side delts burn intensely by rep 12+ while upper traps stay relaxed and outer elbows feel zero pull.",
+                      "elbowGuardrail":  "Avoid internal rotation (\u0027pouring water\u0027), which irritates the lateral epicondyle.",
+                      "primaryMuscles":  [
+                                             "delts"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "upperBack"
+                                           ],
+                      "primaryLabels":  [
+                                            "Lateral Deltoids"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Upper Trapezius",
+                                              "Supraspinatus"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Set Stance",
+                                         "desc":  "Soft 15° elbow bend, chest tall"
+                                     },
+                                     {
+                                         "name":  "Top (Shoulder Ht)",
+                                         "desc":  "Lead w/ elbows, thumbs neutral"
+                                     },
+                                     {
+                                         "name":  "3s Negative",
+                                         "desc":  "Resist gravity down, stop 2\" out"
+                                     }
+                                 ],
+                      "diagramType":  "lateral_raise"
+                  },
+                  {
+                      "stepNum":  5,
+                      "isWarmup":  false,
+                      "title":  "Floor Neutral-Grip Dumbbell Skull Crushers (Triceps)",
+                      "sets":  3,
+                      "reps":  "12–15 reps",
+                      "restSec":  60,
+                      "defaultWeight":  20,
+                      "recommendedPair":  "15, 20, or 25 lb pairs",
+                      "tempo":  "3s Lower • 0.5s Floor Tap • 1s Extend",
+                      "cues":  [
+                                   "Lie flat on the floor with knees bent and press dumbbells straight up with palms facing each other (neutral grip).",
+                                   "Angle upper arms slightly backward (~15° behind vertical) so triceps stay loaded even at lockout.",
+                                   "Hinge strictly at the elbows over 3 seconds until the back heads of the dumbbells lightly tap the floor beside your ears.",
+                                   "Extend smoothly back up without flaring elbows wide or bending wrists."
+                               ],
+                      "verification":  "Deep tricep stretch and lateral/long head burn with zero sharp pull on the outside of the elbow.",
+                      "elbowGuardrail":  "Palms-facing neutral grip + floor range stop eliminates bottom-position tendon shear.",
+                      "primaryMuscles":  [
+                                             "triceps"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "delts"
+                                           ],
+                      "primaryLabels":  [
+                                            "Triceps Brachii (Long \u0026 Lateral Heads)"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Anterior Deltoid Stabilizers"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "15° Back Lock",
+                                         "desc":  "Palms facing in, upper arms fixed"
+                                     },
+                                     {
+                                         "name":  "3s Hinge to Floor",
+                                         "desc":  "Bells tap floor beside head"
+                                     },
+                                     {
+                                         "name":  "Tricep Lockout",
+                                         "desc":  "Extend elbows cleanly, wrists straight"
+                                     }
+                                 ],
+                      "diagramType":  "skull_crusher"
+                  },
+                  {
+                      "stepNum":  6,
+                      "isWarmup":  false,
+                      "title":  "Incline or Standing Neutral-Grip Hammer Curl (Biceps)",
+                      "sets":  3,
+                      "reps":  "12–15 reps",
+                      "restSec":  60,
+                      "defaultWeight":  20,
+                      "recommendedPair":  "15, 20, or 25 lb pairs",
+                      "tempo":  "1.5s Curl • 1s Squeeze • 3s Lower",
+                      "cues":  [
+                                   "Stand tall (or recline on a 45° incline bench for extra stretch) with dumbbells in a strict thumbs-up neutral grip.",
+                                   "Keep elbows pinned beside your ribs and wrists completely straight—do not curl your knuckles toward your forearms.",
+                                   "Curl up to peak contraction, squeeze brachialis and biceps for 1 second, and lower over a full 3-second eccentric."
+                               ],
+                      "verification":  "Heavy bicep and brachialis pump with neutral wrist alignment and zero outer-elbow ache.",
+                      "elbowGuardrail":  "Neutral thumb-up grip unloads the supinator/extensor tendon; drop 5 lbs if any forearm tension creeps in.",
+                      "primaryMuscles":  [
+                                             "biceps",
+                                             "forearms"
+                                         ],
+                      "secondaryMuscles":  [
+
+                                           ],
+                      "primaryLabels":  [
+                                            "Biceps Brachii \u0026 Brachialis",
+                                            "Brachioradialis"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Core Bracing"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Neutral Hang",
+                                         "desc":  "Thumbs forward, elbows pinned"
+                                     },
+                                     {
+                                         "name":  "Peak Flexion",
+                                         "desc":  "Wrists straight, 1s top squeeze"
+                                     },
+                                     {
+                                         "name":  "3s Lower",
+                                         "desc":  "Full control back to neutral"
+                                     }
+                                 ],
+                      "diagramType":  "hammer_curl"
+                  },
+                  {
+                      "stepNum":  7,
+                      "isWarmup":  false,
+                      "title":  "Weighted Dumbbell Dead Bug (Abs / Anti-Extension)",
+                      "sets":  3,
+                      "reps":  "10–14 reps / side",
+                      "restSec":  60,
+                      "defaultWeight":  15,
+                      "recommendedPair":  "10, 15, or 20 lb dumbbell",
+                      "tempo":  "3s Reach • 1s Hold • 1s Return",
+                      "cues":  [
+                                   "Lie flat on your back holding one dumbbell vertically with both hands straight over your chest and knees bent at 90°.",
+                                   "Exhale hard to lock your ribs down and smash your lower back flat into the floor (zero lumbar arch).",
+                                   "Slowly extend one leg out just above the floor while reaching the dumbbell slightly overhead for 3 seconds.",
+                                   "Pause 1 second under maximum ab tension, exhale back to start, and alternate legs."
+                               ],
+                      "verification":  "Deep rectus abdominis and transverse core burn with lower back glued to the floor every rep.",
+                      "elbowGuardrail":  "Holding the dumbbell bells with both palms requires zero forearm gripping.",
+                      "primaryMuscles":  [
+                                             "abs"
+                                         ],
+                      "secondaryMuscles":  [
+                                               "quads"
+                                           ],
+                      "primaryLabels":  [
+                                            "Rectus Abdominis",
+                                            "Transverse Abdominis"
+                                        ],
+                      "secondaryLabels":  [
+                                              "Hip Flexors",
+                                              "Serratus Anterior"
+                                          ],
+                      "phases":  [
+                                     {
+                                         "name":  "Lumbar Lock",
+                                         "desc":  "Ribs down, low back pressed flat"
+                                     },
+                                     {
+                                         "name":  "3s Contra Reach",
+                                         "desc":  "Leg \u0026 bell extend under brace"
+                                     },
+                                     {
+                                         "name":  "1s Hold \u0026 Return",
+                                         "desc":  "Zero back arch, exhale to center"
+                                     }
+                                 ],
+                      "diagramType":  "core_deadbug"
+                  }
+              ]
+}

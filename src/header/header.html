@@ -1,0 +1,73 @@
+<header class="app-header">
+  <div class="app-header__inner">
+    <div class="app-header__brand-row">
+      <div>
+        <div class="app-header__badges">
+          <span id="programDateRange" class="app-header__program-badge">
+            4-WEEK PROGRAM BLOCK
+          </span>
+          <span class="app-header__protocol-badge">
+            Elbow-Safe Protocol
+          </span>
+        </div>
+        <h1 class="app-header__title">
+          4-Week Dumbbell Hypertrophy Workspace
+        </h1>
+        <p id="userGreeting" class="header-greeting hidden"></p>
+        <p class="app-header__subtitle">
+          10–35 lb Pairs • 2+ Yr Lifter Tempo &amp; Density Block • 45–60 Min Sessions
+        </p>
+        <div class="profile-control-row">
+          <label for="profileSelector" class="screen-reader-only">Active profile</label>
+          <select id="profileSelector" onchange="switchProfile(this.value)"
+            class="profile-selector">
+          </select>
+          <button type="button" onclick="createNewProfile()"
+            class="profile-create-action">
+            + Profile
+          </button>
+          <button type="button" onclick="deleteActiveProfile()" aria-label="Delete active profile" title="Delete active profile"
+            class="profile-delete-action">
+            Delete
+          </button>
+          <a href="intake.html"
+            class="profile-measurements-action">
+            Measurements
+          </a>
+          <a href="progress.html"
+            class="profile-progress-action">
+            Progress
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-progress">
+        <span class="mobile-progress__label">Day Progress</span>
+        <span id="mobileProgressText" class="mobile-progress__value">0%</span>
+      </div>
+    </div>
+
+    <div id="timerBox" class="timer-box" data-done="false">
+      <div class="timer-time-group">
+        <span class="timer-label">Rest Timer</span>
+        <span id="timerDisplay" class="timer-display" data-done="false">01:30</span>
+      </div>
+      <div class="timer-presets">
+        <button onclick="setTimer(60)" class="timer-preset-button">60s</button>
+        <button onclick="setTimer(75)" class="timer-preset-button">75s</button>
+        <button onclick="setTimer(90)" class="timer-preset-button">90s</button>
+      </div>
+      <div class="timer-actions">
+        <button id="timerToggleBtn" onclick="toggleTimer()" class="timer-action-button" data-state="idle">Start</button>
+        <button onclick="resetTimer()" class="timer-reset-button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sessionProgressTrack" class="header-progress-track"
+    role="progressbar" aria-label="Session completion"
+    aria-valuemin="0" aria-valuemax="110" aria-valuenow="0" aria-valuetext="0%">
+    <div id="sessionProgressBar" class="session-progress-bar" aria-hidden="true"></div>
+    <span id="sessionProgressLabel" class="session-progress-label" aria-hidden="true">0%</span>
+  </div>
+</header>

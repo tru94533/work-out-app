@@ -1,0 +1,24 @@
+{
+    "id":  "wed",
+    "dayName":  "Wednesday",
+    "dateOffset":  2,
+    "title":  "Active Recovery \u0026 Tendon Rest",
+    "subtitle":  "Mid-Week CNS \u0026 Connective Tissue Recovery",
+    "duration":  "20–30 min (Optional)",
+    "isRest":  true,
+    "elbowFocus":  "Zero gripping or loaded wrist extension today so forearm tendons recover 100%.",
+    "recoveryChecklist":  [
+                              {
+                                  "title":  "20–30 Minute Brisk Walk",
+                                  "detail":  "Easy outdoor or treadmill walk to promote blood flow and clear lower-body soreness from Tuesday\u0027s 6 working leg steps."
+                              },
+                              {
+                                  "title":  "Thoracic \u0026 Hip Mobility Flow (10 min)",
+                                  "detail":  "Cat-cow spinal waves, 90/90 hip switches, and gentle doorway pec stretches—no loaded carries or hanging."
+                              },
+                              {
+                                  "title":  "Nutrition \u0026 Hydration Check",
+                                  "detail":  "Hit your daily protein target (0.8–1.0g per lb bodyweight) and stay hydrated to fuel Thursday\u0027s Upper Body B + Abs session."
+                              }
+                          ]
+}

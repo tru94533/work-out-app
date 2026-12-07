@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" class="dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline Biometrics &amp; Tape Gate | 4-Week Dumbbell Hypertrophy Workspace</title>
+  <script src="assets/profile-store.js"></script>
+  <script src="assets/program-calendar.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            panel: '#18181f',
+            borderDark: '#272732',
+            accentRed: '#f43f5e',
+            accentAmber: '#f59e0b',
+            accentEmerald: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121216;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272732;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    @keyframes unlockPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .gate-unlocked-pulse {
+      animation: unlockPulse 2s infinite;
+    }
+  </style>
+  <link rel="stylesheet" href="styling/intake-graphics.css" />
+  <link rel="stylesheet" href="styling/progress-bar.css" />
+</head>
+<body class="min-h-screen w-full overflow-x-hidden flex flex-col font-sans antialiased selection:bg-rose-500/30 selection:text-rose-200">
+
+  <!-- Compact Mobile-First Sticky Header -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-borderDark">
+    <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2">
+      <!-- Top Row: Title + Compact Gate Counter -->
+      <div class="flex items-start justify-between gap-2 min-w-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="intakeProgramDateRange" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-xs font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+              4-WEEK PROGRAM BLOCK
+            </span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Step 0 • Intake Gate
+            </span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+              Elbow-Safe Protocol
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white mt-0.5 truncate">
+            Body Weight &amp; Tape Measurement Gate
+          </h1>
+          <p class="hidden sm:block text-xs text-zinc-400 truncate">
+            Log all 20 baseline weight &amp; bilateral tape metrics before unlocking <span class="font-mono text-zinc-200">index.html</span>
+          </p>
+        </div>
+
+        <!-- Gate Progress Pill -->
+        <div class="flex flex-col items-end shrink-0 bg-panel border border-borderDark rounded-xl px-2.5 py-1.5">
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Required</span>
+          <span id="mobileGateCount" class="font-mono text-xs sm:text-sm font-bold text-amber-400 tabular-nums">0 / 20</span>
+        </div>
+      </div>
+
+      <!-- Second Row: Responsive Action Strip (Unit Toggle, Load Example, Clear All) -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 bg-panel/90 border border-borderDark rounded-xl p-1.5 sm:px-3 sm:py-2 min-w-0">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label for="profileSelector" class="sr-only">Active profile</label>
+          <select id="profileSelector" onchange="switchProfile(this.value)"
+            class="min-h-[36px] max-w-[150px] bg-obsidian border border-zinc-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white focus:outline-none focus:border-rose-500">
+          </select>
+          <button type="button" onclick="createNewProfile()"
+            class="min-h-[36px] px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition whitespace-nowrap">
+            + Profile
+          </button>
+          <button type="button" onclick="deleteActiveProfile()" aria-label="Delete active profile" title="Delete active profile"
+            class="min-h-[36px] px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition whitespace-nowrap">
+            Delete
+          </button>
+          <a id="headerWorkoutLink" href="index.html" onclick="return handleHeaderNavigationClick(event)"
+            aria-disabled="true" tabindex="-1" title="Complete all 20 baseline measurements to unlock"
+            class="min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-900 text-zinc-600 border border-zinc-800 cursor-not-allowed pointer-events-none transition whitespace-nowrap">
+            Workouts
+          </a>
+          <a id="headerProgressLink" href="progress.html" onclick="return handleHeaderNavigationClick(event)"
+            aria-disabled="true" tabindex="-1" title="Complete all 20 baseline measurements to unlock"
+            class="min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-900 text-zinc-600 border border-zinc-800 cursor-not-allowed pointer-events-none transition whitespace-nowrap">
+            Progress
+          </a>
+        </div>
+
+        <!-- Unit Switcher -->
+        <div class="flex items-center bg-obsidian border border-zinc-800 rounded-lg p-0.5 shrink-0" role="group" aria-label="Measurement Units">
+          <button type="button" id="unitImperialBtn" onclick="setUnitSystem('imperial')"
+            class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md bg-rose-500 text-white transition">
+            lbs / in
+          </button>
+          <button type="button" id="unitMetricBtn" onclick="setUnitSystem('metric')"
+            class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md text-zinc-400 hover:text-zinc-200 transition">
+            kg / cm
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-1 sm:flex-initial justify-end min-w-0">
+          <button type="button" onclick="loadExampleBaseline()"
+            class="min-h-[36px] sm:min-h-[34px] flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition whitespace-nowrap">
+            Load Example
+          </button>
+
+          <button type="button" onclick="clearAllFields()"
+            class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition whitespace-nowrap">
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Gate Completion Bar -->
+    <div id="gateProgressTrack" class="header-progress-track"
+      role="progressbar" aria-label="Baseline measurements completed"
+      aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-valuetext="0%">
+      <div id="gateProgressBar" class="session-progress-bar" aria-hidden="true"></div>
+      <span id="gateProgressLabel" class="session-progress-label" aria-hidden="true">0%</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5 min-w-0">
+
+    <!-- Gate Lock / Unlock Status Banner -->
+    <section id="gateStatusBanner" class="bg-surface border border-amber-500/40 rounded-2xl p-3.5 sm:p-5 transition-all min-w-0">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 min-w-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <div id="gateLockIconBox" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0">
+            <!-- Lock SVG injected by JS -->
+          </div>
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span id="gateBadge" class="text-[10px] sm:text-xs font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                LOCKED • 0 / 20 METRICS
+              </span>
+              <span id="gatePhaseTag" class="text-[10px] sm:text-xs font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 truncate max-w-full">
+                Recomp / Lean Hypertrophy
+              </span>
+            </div>
+            <h2 id="gateHeadline" class="text-sm sm:text-lg font-extrabold text-white leading-snug">
+              Complete All 20 Required Weight &amp; Tape Metrics to Unlock Your Routine
+            </h2>
+            <p id="gateSubtext" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Starting weight, torso, waist/hip, and left/right limb circumferences anchor your 4-week block and forearm/elbow balance. Tap <strong class="text-zinc-200">"Load Example"</strong> above to test an instant baseline.
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Unlock & Launch Actions (Full-width stacked on small mobile) -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+          <button type="button" id="saveAndUnlockBtn" onclick="handleSaveAndUnlock()"
+            class="min-h-[44px] px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-zinc-800 text-zinc-300 border border-zinc-700 transition flex items-center justify-center gap-2 text-center">
+            <span>🔒 Remaining Fields (20)</span>
+          </button>
+
+          <a id="launchRoutineLink" href="index.html" onclick="return handleLaunchClick(event)"
+            class="min-h-[44px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-zinc-900 text-zinc-500 border border-zinc-800 pointer-events-none transition flex items-center justify-center gap-2 text-center">
+            <span>Proceed to Workout →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Inline Routine Access Preview Drawer -->
+      <div id="unlockedRoutinePanel" class="hidden mt-4 pt-4 border-t border-emerald-500/30">
+        <div class="bg-obsidian/90 border border-emerald-500/35 rounded-xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                Baseline Verified &amp; Synced
+              </span>
+            </div>
+            <p id="programRangeMessage" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+              Your four-week block starts when you complete intake. Launch the workout workspace or review your progress.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <button type="button" id="headerSaveSnapshotBtn" onclick="saveCheckInSnapshot()"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition">
+              + Save Snapshot
+            </button>
+            <a href="index.html"
+              class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-obsidian transition shadow-lg shadow-emerald-500/20 flex items-center justify-center">
+              Open Workout Workspace →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Calculated Body Composition & Symmetry Dashboard -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 min-w-0">
+      <!-- Card 1: Navy Body Fat % & Lean Mass -->
+      <div class="bg-surface border border-borderDark rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between space-y-2 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-400 truncate">Est. Body Fat (Navy)</span>
+          <span id="bfZoneBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">Pending</span>
+        </div>
+        <div class="flex flex-wrap items-baseline gap-2">
+          <span id="metricBfPct" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums">--.-%</span>
+          <span id="metricLbmSplit" class="text-[11px] font-mono text-zinc-400">LBM: -- • Fat: --</span>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-snug">
+          U.S. Navy equation via height, neck, navel/waist, and hips.
+        </p>
+      </div>
+
+      <!-- Card 2: Waist-to-Height & Waist-to-Hip Ratios -->
+      <div class="bg-surface border border-borderDark rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between space-y-2 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-400 truncate">Waist : Height / Hip</span>
+          <span id="whtrZoneBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">Pending</span>
+        </div>
+        <div class="flex items-baseline gap-3">
+          <div>
+            <span id="metricWhtr" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums">0.--</span>
+            <span class="text-[10px] font-mono text-zinc-500 block">WHtR (&lt;0.50)</span>
+          </div>
+          <div class="border-l border-zinc-800 pl-3">
+            <span id="metricWhr" class="font-mono text-lg sm:text-xl font-bold text-zinc-200 tabular-nums">0.--</span>
+            <span class="text-[10px] font-mono text-zinc-500 block">WHR</span>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-snug">
+          Tracks midsection trend independently of daily water shifts.
+        </p>
+      </div>
+
+      <!-- Card 3: Shoulder-to-Waist V-Taper Index -->
+      <div class="bg-surface border border-borderDark rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between space-y-2 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-400 truncate">V-Taper (Shldr : Waist)</span>
+          <span id="vTaperBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">Ratio</span>
+        </div>
+        <div class="flex flex-wrap items-baseline gap-2">
+          <span id="metricVTaper" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums">-.--</span>
+          <span id="metricChestWaist" class="text-[11px] font-mono text-zinc-400">Chest:Waist -.--</span>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-snug">
+          Reflects lateral delt &amp; upper-back growth vs. waist trim.
+        </p>
+      </div>
+
+      <!-- Card 4: Bilateral L/R Limb Symmetry -->
+      <div class="bg-surface border border-borderDark rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between space-y-2 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-400 truncate">Bilateral L/R Balance</span>
+          <span id="symmetryStatusBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">4 Pairs</span>
+        </div>
+        <div id="symmetrySummaryGrid" class="grid grid-cols-2 gap-1.5 text-[10px] sm:text-[11px] font-mono">
+          <div class="bg-panel/80 px-2 py-1 rounded border border-zinc-800 text-zinc-400 truncate">Arm Flex: --</div>
+          <div class="bg-panel/80 px-2 py-1 rounded border border-zinc-800 text-zinc-400 truncate">Forearm: --</div>
+          <div class="bg-panel/80 px-2 py-1 rounded border border-zinc-800 text-zinc-400 truncate">Thigh: --</div>
+          <div class="bg-panel/80 px-2 py-1 rounded border border-zinc-800 text-zinc-400 truncate">Calf: --</div>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-snug">
+          Flags &gt;0.25 in (0.6 cm) variance for elbow-safe balance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main 12-Column Intake Workspace -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start min-w-0">
+
+      <!-- Always-Visible Mobile Tape Guide Dock (< lg) + Sticky Desktop Panel (lg+) -->
+      <div class="mobile-tape-dock order-2 lg:static lg:col-span-5 lg:order-2 lg:sticky lg:top-24 space-y-4 sm:space-y-5 min-w-0">
+
+        <!-- Interactive Anatomical Tape Placement Guide Card (Always Visible on Every Viewport) -->
+        <div id="alwaysVisibleTapeGuide" class="bg-surface/98 backdrop-blur-md border border-rose-500/35 lg:border-borderDark rounded-2xl p-2.5 sm:p-5 shadow-xl lg:shadow-none space-y-2 sm:space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-rose-400 font-bold">Tape Guide • Live</span>
+              </div>
+              <h3 id="guideZoneTitle" class="text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">Core Vitals &amp; Fasted Bodyweight</h3>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="guideLiveReading" class="text-[11px] sm:text-xs font-mono font-bold text-rose-300 bg-rose-500/10 border border-rose-500/25 px-2 py-1 rounded-lg max-w-[125px] sm:max-w-none truncate">--</span>
+              <button type="button" onclick="focusFirstInputForZone(state.activeZone)"
+                class="lg:hidden min-h-[32px] px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/35 text-[10px] font-mono font-bold whitespace-nowrap transition">
+                Jump →
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Mobile Row: Side-by-Side SVG + Live Cue & Zone Picker -->
+          <div class="grid grid-cols-12 gap-2 sm:gap-3 items-center lg:block lg:space-y-3 min-w-0">
+            <!-- Compact Responsive Anterior / Posterior Silhouette SVG -->
+            <div class="col-span-5 sm:col-span-4 lg:col-span-12 bg-obsidian/95 border border-zinc-800 rounded-xl p-1.5 sm:p-3 flex flex-col items-center min-w-0">
+              <div class="hidden sm:flex w-full items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                <span>Front / Back Map</span>
+                <span class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Active</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Linked</span>
+                </span>
+              </div>
+
+              <div id="anatomicalTapeMount"></div>
+            </div>
+
+            <!-- Right Column on Mobile (<lg) / Full Block on Desktop (lg+): Zone Selector + Tape Cue -->
+            <div class="col-span-7 sm:col-span-8 lg:col-span-12 space-y-1.5 sm:space-y-2.5 min-w-0">
+              <label for="mobileZoneSelect" class="sr-only">Jump to Measurement Zone</label>
+              <select id="mobileZoneSelect" onchange="focusFirstInputForZone(this.value)"
+                class="lg:hidden min-h-[38px] w-full bg-obsidian border border-zinc-700 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-white focus:outline-none focus:border-rose-500">
+                <option value="core_vitals">Zone: Core Vitals &amp; Weight</option>
+                <option value="neck">Zone: Neck</option>
+                <option value="shoulders">Zone: Shoulders</option>
+                <option value="chest">Zone: Chest</option>
+                <option value="waist">Zone: Natural Waist</option>
+                <option value="navel">Zone: Navel / Abdomen</option>
+                <option value="hips">Zone: Hips / Glutes</option>
+                <option value="arm_relaxed">Zone: Upper Arm (Relaxed L/R)</option>
+                <option value="arm_flexed">Zone: Upper Arm (Flexed L/R)</option>
+                <option value="forearm">Zone: Forearm (L/R)</option>
+                <option value="thigh">Zone: Mid-Thigh (L/R)</option>
+                <option value="calf">Zone: Calf (L/R)</option>
+              </select>
+
+              <div class="hidden lg:flex flex-wrap gap-1.5" id="desktopZonePills">
+                <button type="button" data-pill="neck" onclick="focusFirstInputForZone('neck')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Neck</button>
+                <button type="button" data-pill="shoulders" onclick="focusFirstInputForZone('shoulders')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Shoulders</button>
+                <button type="button" data-pill="chest" onclick="focusFirstInputForZone('chest')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Chest</button>
+                <button type="button" data-pill="waist" onclick="focusFirstInputForZone('waist')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Waist</button>
+                <button type="button" data-pill="navel" onclick="focusFirstInputForZone('navel')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Navel</button>
+                <button type="button" data-pill="hips" onclick="focusFirstInputForZone('hips')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Hips</button>
+                <button type="button" data-pill="arm_relaxed" onclick="focusFirstInputForZone('arm_relaxed')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Arm Relaxed</button>
+                <button type="button" data-pill="arm_flexed" onclick="focusFirstInputForZone('arm_flexed')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Arm Flexed</button>
+                <button type="button" data-pill="forearm" onclick="focusFirstInputForZone('forearm')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Forearm</button>
+                <button type="button" data-pill="thigh" onclick="focusFirstInputForZone('thigh')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Thigh</button>
+                <button type="button" data-pill="calf" onclick="focusFirstInputForZone('calf')" class="zone-pill px-2 py-1 rounded-lg text-[11px] font-mono bg-panel border border-zinc-800 text-zinc-300 hover:border-rose-500/50 transition">Calf</button>
+              </div>
+
+              <!-- Tape Placement Instructions Box (Always Visible) -->
+              <div class="bg-panel/90 border border-zinc-800 rounded-xl p-2 sm:p-3 space-y-0.5 sm:space-y-1.5">
+                <div class="hidden sm:block text-[11px] font-mono font-bold uppercase text-amber-400">Tape Placement Standard</div>
+                <p id="guideCueText" class="text-[11px] sm:text-xs text-zinc-300 leading-snug sm:leading-relaxed line-clamp-3 lg:line-clamp-none">
+                  Weigh yourself naked or in light shorts immediately after waking and using the restroom, before water or food. Height is measured barefoot against a flat wall.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Week Check-In History & JSON Export/Import -->
+        <div class="bg-surface border border-borderDark rounded-2xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold">4-Week Progress Vault</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">Check-In Snapshots &amp; Export</h3>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="copySummaryToClipboard()"
+                class="min-h-[38px] sm:min-h-[34px] flex-1 sm:flex-initial px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
+                Copy
+              </button>
+              <button type="button" onclick="exportMeasurementsJson()"
+                class="min-h-[38px] sm:min-h-[34px] flex-1 sm:flex-initial px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition">
+                JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Save Check-In Bar -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="snapshotLabelSelect"
+              class="min-h-[44px] flex-1 bg-obsidian border border-zinc-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500">
+              <option value="">Complete your baseline to date snapshots</option>
+            </select>
+            <button type="button" id="saveSnapshotBtn" onclick="saveCheckInSnapshot()"
+              class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition shrink-0">
+              Save Snapshot
+            </button>
+          </div>
+          <div id="snapshotEditNotice" class="hidden flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+            <span id="snapshotEditLabel" class="text-xs text-amber-200"></span>
+            <button type="button" onclick="cancelSnapshotEditing()"
+              class="shrink-0 text-xs font-semibold text-amber-200 hover:text-white underline underline-offset-2">
+              Cancel edit
+            </button>
+          </div>
+
+          <!-- Saved Snapshots List -->
+          <div id="snapshotsList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Left 7 Columns (Order-1 on Mobile): Structured Biometric & Tape Input Groups -->
+      <div class="order-1 lg:col-span-7 lg:order-1 space-y-4 sm:space-y-5 min-w-0">
+
+        <!-- Group 1: Core Vitals & Goal Profile -->
+        <div data-guide-section="core_vitals" class="bg-surface border border-borderDark rounded-2xl overflow-hidden min-w-0">
+          <div class="bg-panel/80 border-b border-zinc-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">01</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Core Vitals &amp; Block Goal</h3>
+                <p class="text-[11px] text-zinc-400 truncate">Fasted scale weight, stature &amp; phase</p>
+              </div>
+            </div>
+            <span id="group1Count" class="text-xs font-mono text-zinc-400 shrink-0 tabular-nums">0 / 4</span>
+          </div>
+
+          <div data-guide-slot="core_vitals" class="mobile-guide-slot lg:hidden"></div>
+          <div class="p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <!-- Optional Profile Name -->
+            <div class="min-w-0 sm:col-span-2">
+              <label for="input_name" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Name</span>
+                <span class="font-mono text-[11px] text-zinc-400 shrink-0">Optional</span>
+              </label>
+              <input id="input_name" type="text" maxlength="60" autocomplete="name"
+                placeholder="e.g. Alex"
+                oninput="handleNameInput(this.value)"
+                class="min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Bodyweight -->
+            <div class="min-w-0">
+              <label for="input_weight" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Bodyweight <span class="text-rose-400">*</span></span>
+                <span class="unit-weight-label font-mono text-[11px] text-rose-300/90 shrink-0">lbs</span>
+              </label>
+              <input id="input_weight" data-zone="core_vitals" type="number" step="0.1" min="60" max="600" inputmode="decimal"
+                placeholder="e.g. 178.0"
+                onfocus="setActiveAnatomyZone('core_vitals')"
+                oninput="handleMetricInput('weight', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Height -->
+            <div class="min-w-0">
+              <label for="input_height" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Height <span class="text-rose-400">*</span></span>
+                <span class="unit-length-label font-mono text-[11px] text-rose-300/90 shrink-0">in (66 = 5'6")</span>
+              </label>
+              <input id="input_height" data-zone="core_vitals" type="number" step="0.1" min="48" max="250" inputmode="decimal"
+                placeholder="e.g. 66.0"
+                onfocus="setActiveAnatomyZone('core_vitals')"
+                oninput="handleMetricInput('height', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Age -->
+            <div class="min-w-0">
+              <label for="input_age" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Age <span class="text-rose-400">*</span></span>
+                <span class="font-mono text-[11px] text-zinc-400 shrink-0">yrs</span>
+              </label>
+              <input id="input_age" data-zone="core_vitals" type="number" step="1" min="16" max="95" inputmode="numeric"
+                placeholder="e.g. 40"
+                onfocus="setActiveAnatomyZone('core_vitals')"
+                oninput="handleMetricInput('age', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Target Goal Weight -->
+            <div class="min-w-0">
+              <label for="input_targetWeight" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Target Weight <span class="text-rose-400">*</span></span>
+                <span class="unit-weight-label font-mono text-[11px] text-rose-300/90 shrink-0">lbs</span>
+              </label>
+              <input id="input_targetWeight" data-zone="core_vitals" type="number" step="0.1" min="60" max="600" inputmode="decimal"
+                placeholder="e.g. 175.0"
+                onfocus="setActiveAnatomyZone('core_vitals')"
+                oninput="handleMetricInput('targetWeight', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Biological Sex -->
+            <div class="min-w-0">
+              <label for="select_sex" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Biological Sex</span>
+                <span class="font-mono text-[11px] text-zinc-400 shrink-0">Navy BF%</span>
+              </label>
+              <select id="select_sex" onchange="handleMetaSelect('sex', this.value)"
+                class="min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-rose-500 transition">
+                <option value="male">Male (Neck &amp; Navel)</option>
+                <option value="female">Female (Neck, Waist &amp; Hips)</option>
+              </select>
+            </div>
+
+            <!-- Training Phase -->
+            <div class="min-w-0">
+              <label for="select_phase" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Nutrition Phase</span>
+                <span class="font-mono text-[11px] text-zinc-400 shrink-0">4-Wk Block</span>
+              </label>
+              <select id="select_phase" onchange="handleMetaSelect('phase', this.value)"
+                class="min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-rose-500 transition">
+                <option value="Recomp / Lean Hypertrophy">Recomp / Lean Hypertrophy</option>
+                <option value="Lean Bulk (+200 kcal)">Lean Bulk (+200 kcal)</option>
+                <option value="Fat Loss / Cut (-350 kcal)">Fat Loss / Cut (-350 kcal)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2: Upper Torso & Neck Circumferences -->
+        <div data-guide-section="neck" class="bg-surface border border-borderDark rounded-2xl overflow-hidden min-w-0">
+          <div class="bg-panel/80 border-b border-zinc-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">02</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Upper Torso &amp; Neck Tape</h3>
+                <p class="text-[11px] text-zinc-400 truncate">Measure at end of normal relaxed exhale</p>
+              </div>
+            </div>
+            <span id="group2Count" class="text-xs font-mono text-zinc-400 shrink-0 tabular-nums">0 / 3</span>
+          </div>
+
+          <div data-guide-slot="neck" class="mobile-guide-slot lg:hidden"></div>
+          <div class="p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <!-- Neck -->
+            <div class="min-w-0">
+              <label for="input_neck" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Neck <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_neck" data-zone="neck" type="number" step="0.1" min="8" max="70" inputmode="decimal"
+                placeholder="e.g. 15.6"
+                onfocus="setActiveAnatomyZone('neck')"
+                oninput="handleMetricInput('neck', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Shoulders -->
+            <div class="min-w-0">
+              <label for="input_shoulders" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Shoulders <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_shoulders" data-zone="shoulders" type="number" step="0.1" min="25" max="180" inputmode="decimal"
+                placeholder="e.g. 47.8"
+                onfocus="setActiveAnatomyZone('shoulders')"
+                oninput="handleMetricInput('shoulders', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Chest -->
+            <div class="min-w-0">
+              <label for="input_chest" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Chest <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_chest" data-zone="chest" type="number" step="0.1" min="20" max="170" inputmode="decimal"
+                placeholder="e.g. 41.6"
+                onfocus="setActiveAnatomyZone('chest')"
+                oninput="handleMetricInput('chest', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3: Core & Midsection Circumferences -->
+        <div data-guide-section="waist" class="bg-surface border border-borderDark rounded-2xl overflow-hidden min-w-0">
+          <div class="bg-panel/80 border-b border-zinc-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">03</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Core, Waist &amp; Hips Tape</h3>
+                <p class="text-[11px] text-zinc-400 truncate">Keep stomach relaxed &amp; tape level</p>
+              </div>
+            </div>
+            <span id="group3Count" class="text-xs font-mono text-zinc-400 shrink-0 tabular-nums">0 / 3</span>
+          </div>
+
+          <div data-guide-slot="waist" class="mobile-guide-slot lg:hidden"></div>
+          <div class="p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <!-- Natural Waist -->
+            <div class="min-w-0">
+              <label for="input_waist" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Natural Waist <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_waist" data-zone="waist" type="number" step="0.1" min="18" max="160" inputmode="decimal"
+                placeholder="e.g. 32.2"
+                onfocus="setActiveAnatomyZone('waist')"
+                oninput="handleMetricInput('waist', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Navel / Abdomen -->
+            <div class="min-w-0">
+              <label for="input_navel" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Navel <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_navel" data-zone="navel" type="number" step="0.1" min="18" max="170" inputmode="decimal"
+                placeholder="e.g. 33.4"
+                onfocus="setActiveAnatomyZone('navel')"
+                oninput="handleMetricInput('navel', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+
+            <!-- Hips / Glutes -->
+            <div class="min-w-0">
+              <label for="input_hips" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                <span>Hips / Glutes <span class="text-rose-400">*</span></span>
+                <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+              </label>
+              <input id="input_hips" data-zone="hips" type="number" step="0.1" min="22" max="175" inputmode="decimal"
+                placeholder="e.g. 38.6"
+                onfocus="setActiveAnatomyZone('hips')"
+                oninput="handleMetricInput('hips', this.value)"
+                class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 4: Bilateral Upper Limbs (Left & Right Arms + Forearms) -->
+        <div data-guide-section="arm_relaxed" class="bg-surface border border-borderDark rounded-2xl overflow-hidden min-w-0">
+          <div class="bg-panel/80 border-b border-zinc-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">04</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Arms &amp; Forearms (Left &amp; Right)</h3>
+                <p class="text-[11px] text-zinc-400 truncate">Bilateral arm growth &amp; elbow-safe balance</p>
+              </div>
+            </div>
+            <span id="group4Count" class="text-xs font-mono text-zinc-400 shrink-0 tabular-nums">0 / 6</span>
+          </div>
+
+          <div data-guide-slot="arm_relaxed" class="mobile-guide-slot lg:hidden"></div>
+          <div class="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+            <!-- Upper Arm Relaxed L/R -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="min-w-0">
+                <label for="input_armRelaxedL" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Left Arm (Relaxed) <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_armRelaxedL" data-zone="arm_relaxed" type="number" step="0.1" min="6" max="60" inputmode="decimal"
+                  placeholder="e.g. 13.8"
+                  onfocus="setActiveAnatomyZone('arm_relaxed')"
+                  oninput="handleMetricInput('armRelaxedL', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+              <div class="min-w-0">
+                <label for="input_armRelaxedR" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Right Arm (Relaxed) <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_armRelaxedR" data-zone="arm_relaxed" type="number" step="0.1" min="6" max="60" inputmode="decimal"
+                  placeholder="e.g. 14.0"
+                  onfocus="setActiveAnatomyZone('arm_relaxed')"
+                  oninput="handleMetricInput('armRelaxedR', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+            </div>
+
+            <!-- Upper Arm Flexed L/R -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="min-w-0">
+                <label for="input_armFlexedL" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Left Arm (Flexed 90°) <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_armFlexedL" data-zone="arm_flexed" type="number" step="0.1" min="6" max="65" inputmode="decimal"
+                  placeholder="e.g. 15.2"
+                  onfocus="setActiveAnatomyZone('arm_flexed')"
+                  oninput="handleMetricInput('armFlexedL', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+              <div class="min-w-0">
+                <label for="input_armFlexedR" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Right Arm (Flexed 90°) <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_armFlexedR" data-zone="arm_flexed" type="number" step="0.1" min="6" max="65" inputmode="decimal"
+                  placeholder="e.g. 15.4"
+                  onfocus="setActiveAnatomyZone('arm_flexed')"
+                  oninput="handleMetricInput('armFlexedR', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+            </div>
+
+            <!-- Forearm L/R -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2 border-t border-zinc-800/80">
+              <div class="min-w-0">
+                <label for="input_forearmL" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Left Forearm <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_forearmL" data-zone="forearm" type="number" step="0.1" min="5" max="50" inputmode="decimal"
+                  placeholder="e.g. 12.1"
+                  onfocus="setActiveAnatomyZone('forearm')"
+                  oninput="handleMetricInput('forearmL', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+              <div class="min-w-0">
+                <label for="input_forearmR" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Right Forearm <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_forearmR" data-zone="forearm" type="number" step="0.1" min="5" max="50" inputmode="decimal"
+                  placeholder="e.g. 12.3"
+                  onfocus="setActiveAnatomyZone('forearm')"
+                  oninput="handleMetricInput('forearmR', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 5: Bilateral Lower Limbs (Left & Right Thighs + Calves) -->
+        <div data-guide-section="thigh" class="bg-surface border border-borderDark rounded-2xl overflow-hidden min-w-0">
+          <div class="bg-panel/80 border-b border-zinc-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">05</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Thighs &amp; Calves (Left &amp; Right)</h3>
+                <p class="text-[11px] text-zinc-400 truncate">Weight balanced evenly on both feet</p>
+              </div>
+            </div>
+            <span id="group5Count" class="text-xs font-mono text-zinc-400 shrink-0 tabular-nums">0 / 4</span>
+          </div>
+
+          <div data-guide-slot="thigh" class="mobile-guide-slot lg:hidden"></div>
+          <div class="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+            <!-- Mid-Thigh L/R -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="min-w-0">
+                <label for="input_thighL" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Left Mid-Thigh <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_thighL" data-zone="thigh" type="number" step="0.1" min="10" max="100" inputmode="decimal"
+                  placeholder="e.g. 22.8"
+                  onfocus="setActiveAnatomyZone('thigh')"
+                  oninput="handleMetricInput('thighL', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+              <div class="min-w-0">
+                <label for="input_thighR" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Right Mid-Thigh <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_thighR" data-zone="thigh" type="number" step="0.1" min="10" max="100" inputmode="decimal"
+                  placeholder="e.g. 23.0"
+                  onfocus="setActiveAnatomyZone('thigh')"
+                  oninput="handleMetricInput('thighR', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+            </div>
+
+            <!-- Calf L/R -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="min-w-0">
+                <label for="input_calfL" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Left Calf <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_calfL" data-zone="calf" type="number" step="0.1" min="8" max="70" inputmode="decimal"
+                  placeholder="e.g. 15.2"
+                  onfocus="setActiveAnatomyZone('calf')"
+                  oninput="handleMetricInput('calfL', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+              <div class="min-w-0">
+                <label for="input_calfR" class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 mb-1.5">
+                  <span>Right Calf <span class="text-rose-400">*</span></span>
+                  <span class="unit-tape-label font-mono text-[11px] text-rose-300/90 shrink-0">in</span>
+                </label>
+                <input id="input_calfR" data-zone="calf" type="number" step="0.1" min="8" max="70" inputmode="decimal"
+                  placeholder="e.g. 15.3"
+                  onfocus="setActiveAnatomyZone('calf')"
+                  oninput="handleMetricInput('calfR', this.value)"
+                  class="metric-input min-h-[44px] w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500 transition" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile-Safe Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden bg-zinc-900 border border-emerald-500/40 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 max-w-md sm:w-auto mx-auto sm:mx-0">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage" class="truncate">Saved</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL & PERSISTENCE (Active Profile)
+    // =========================================================================
+
+    const REQUIRED_KEYS = [
+      "weight", "height", "age", "targetWeight",
+      "neck", "shoulders", "chest",
+      "waist", "navel", "hips",
+      "armRelaxedL", "armRelaxedR", "armFlexedL", "armFlexedR", "forearmL", "forearmR",
+      "thighL", "thighR", "calfL", "calfR"
+    ];
+
+    let state = {
+      unit: "imperial",
+      name: "",
+      sex: "male",
+      phase: "Recomp / Lean Hypertrophy",
+      unlocked: false,
+      programStartDate: null,
+      activeZone: "core_vitals",
+      metrics: {},
+      snapshots: []
+    };
+    let editingSnapshotId = null;
+    let snapshotEditOriginalState = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(ProfileStore.getIntakeStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            name: typeof parsed.name === "string" ? parsed.name : "",
+            metrics: parsed.metrics || {},
+            snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
+          };
+        }
+      } catch (e) {
+        console.warn("Failed to load measurement state:", e);
+      }
+    }
+
+    function saveState() {
+      if (editingSnapshotId !== null) return;
+      try {
+        localStorage.setItem(ProfileStore.getIntakeStorageKey(), JSON.stringify(state));
+      } catch (e) {
+        console.warn("Failed to save measurement state:", e);
+      }
+    }
+
+    // =========================================================================
+    // UNIT CONVERSION HELPERS
+    // =========================================================================
+
+    function getUnitLabels() {
+      return state.unit === "imperial"
+        ? { wt: "lbs", len: "in", symThresh: 0.25 }
+        : { wt: "kg", len: "cm", symThresh: 0.6 };
+    }
+
+    function setUnitSystem(newUnit) {
+      if (state.unit === newUnit) return;
+      const toMetric = newUnit === "metric";
+      const wtFactor = toMetric ? 0.45359237 : 2.20462262;
+      const lenFactor = toMetric ? 2.54 : 0.39370079;
+
+      const converted = { ...state.metrics };
+      REQUIRED_KEYS.forEach(key => {
+        const val = parseFloat(converted[key]);
+        if (!isNaN(val) && val > 0) {
+          if (key === "age") {
+            converted[key] = Math.round(val);
+          } else if (key === "weight" || key === "targetWeight") {
+            converted[key] = Number((val * wtFactor).toFixed(1));
+          } else {
+            converted[key] = Number((val * lenFactor).toFixed(1));
+          }
+        }
+      });
+
+      state.unit = newUnit;
+      state.metrics = converted;
+      saveState();
+      syncInputsFromState();
+      updateAllUI();
+      showToast(`Switched to ${newUnit === "imperial" ? "Imperial (lbs / in)" : "Metric (kg / cm)"}`);
+    }
+
+    // =========================================================================
+    // INPUT & EXAMPLE HANDLERS
+    // =========================================================================
+
+    function handleMetricInput(key, rawVal) {
+      const num = parseFloat(rawVal);
+      if (rawVal === "" || isNaN(num) || num <= 0) {
+        delete state.metrics[key];
+      } else {
+        state.metrics[key] = num;
+      }
+
+      if (getCompletedCount() < REQUIRED_KEYS.length) {
+        state.unlocked = false;
+      }
+
+      saveState();
+      updateAllUI();
+    }
+
+    function handleMetaSelect(key, val) {
+      state[key] = val;
+      saveState();
+      updateAllUI();
+    }
+
+    function handleNameInput(name) {
+      state.name = name;
+      ProfileStore.renameActiveProfile(name);
+      renderProfileSelector("profileSelector");
+      saveState();
+    }
+
+    function loadExampleBaseline() {
+      const imperialExample = {
+        weight: 178.0,
+        height: 66.0,
+        age: 40,
+        targetWeight: 175.0,
+        neck: 15.6,
+        shoulders: 47.8,
+        chest: 41.6,
+        waist: 32.2,
+        navel: 33.4,
+        hips: 38.6,
+        armRelaxedL: 13.8,
+        armRelaxedR: 14.0,
+        armFlexedL: 15.2,
+        armFlexedR: 15.4,
+        forearmL: 12.1,
+        forearmR: 12.3,
+        thighL: 22.8,
+        thighR: 23.0,
+        calfL: 15.2,
+        calfR: 15.3
+      };
+
+      state.sex = "male";
+      state.phase = "Recomp / Lean Hypertrophy";
+
+      if (state.unit === "imperial") {
+        state.metrics = { ...imperialExample };
+      } else {
+        const metricConverted = {};
+        Object.entries(imperialExample).forEach(([k, v]) => {
+          if (k === "age") metricConverted[k] = v;
+          else if (k === "weight" || k === "targetWeight") metricConverted[k] = Number((v * 0.45359237).toFixed(1));
+          else metricConverted[k] = Number((v * 2.54).toFixed(1));
+        });
+        state.metrics = metricConverted;
+      }
+
+      state.unlocked = true;
+      saveState();
+      syncInputsFromState();
+      updateAllUI();
+      showToast("Example baseline loaded & Workout unlocked!");
+    }
+
+    function clearAllFields() {
+      state.metrics = {};
+      state.unlocked = false;
+      saveState();
+      syncInputsFromState();
+      updateAllUI();
+      showToast("All baseline inputs cleared.");
+    }
+
+    function handleSaveAndUnlock() {
+      const completed = getCompletedCount();
+      if (completed < REQUIRED_KEYS.length) {
+        const missing = REQUIRED_KEYS.length - completed;
+        showToast(`Complete ${missing} remaining field${missing > 1 ? "s" : ""} first.`);
+        focusFirstMissingInput();
+        return;
+      }
+
+      state.unlocked = true;
+      saveState();
+      updateAllUI();
+      showToast("Baseline verified! Workout routine unlocked.");
+    }
+
+    function handleLaunchClick(event) {
+      if (!state.unlocked || getCompletedCount() < REQUIRED_KEYS.length) {
+        event.preventDefault();
+        showToast("Complete all 20 required fields to unlock index.html.");
+        focusFirstMissingInput();
+        return false;
+      }
+      saveState();
+      return true;
+    }
+
+    function focusFirstMissingInput() {
+      for (const key of REQUIRED_KEYS) {
+        const val = parseFloat(state.metrics[key]);
+        if (isNaN(val) || val <= 0) {
+          const el = document.getElementById(`input_${key}`);
+          if (el) {
+            el.focus();
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          break;
+        }
+      }
+    }
+
+    // =========================================================================
+    // BODY COMPOSITION & SYMMETRY CALCULATIONS
+    // =========================================================================
+
+    function toInches(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return null;
+      return state.unit === "imperial" ? num : num / 2.54;
+    }
+
+    function toPounds(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return null;
+      return state.unit === "imperial" ? num : num * 2.20462262;
+    }
+
+    function calculateAnalytics() {
+      const m = state.metrics;
+      const wtLbs = toPounds(m.weight);
+      const htIn = toInches(m.height);
+      const neckIn = toInches(m.neck);
+      const waistIn = toInches(m.waist);
+      const navelIn = toInches(m.navel);
+      const hipsIn = toInches(m.hips);
+      const shouldersIn = toInches(m.shoulders);
+      const chestIn = toInches(m.chest);
+
+      let bfPct = null;
+      if (htIn && neckIn) {
+        if (state.sex === "male" && navelIn && navelIn > neckIn) {
+          const val = 86.010 * Math.log10(navelIn - neckIn) - 70.041 * Math.log10(htIn) + 36.76;
+          if (val > 2 && val < 65) bfPct = val;
+        } else if (state.sex === "female" && waistIn && hipsIn && (waistIn + hipsIn) > neckIn) {
+          const val = 163.205 * Math.log10(waistIn + hipsIn - neckIn) - 97.684 * Math.log10(htIn) - 78.387;
+          if (val > 5 && val < 68) bfPct = val;
+        }
+      }
+
+      let lbmDisplay = "--";
+      let fatDisplay = "--";
+      if (bfPct !== null && wtLbs) {
+        const rawWt = parseFloat(m.weight);
+        const fatMass = rawWt * (bfPct / 100);
+        const leanMass = rawWt - fatMass;
+        const wtUnit = getUnitLabels().wt;
+        lbmDisplay = `${leanMass.toFixed(1)} ${wtUnit}`;
+        fatDisplay = `${fatMass.toFixed(1)} ${wtUnit}`;
+      }
+
+      const whtr = (waistIn && htIn) ? (waistIn / htIn) : null;
+      const whr = (waistIn && hipsIn) ? (waistIn / hipsIn) : null;
+      const vTaper = (shouldersIn && waistIn) ? (shouldersIn / waistIn) : null;
+      const chestWaist = (chestIn && waistIn) ? (chestIn / waistIn) : null;
+
+      const calcDelta = (lKey, rKey) => {
+        const l = parseFloat(m[lKey]);
+        const r = parseFloat(m[rKey]);
+        if (isNaN(l) || isNaN(r) || l <= 0 || r <= 0) return null;
+        return Number((r - l).toFixed(2));
+      };
+
+      return {
+        bfPct,
+        lbmDisplay,
+        fatDisplay,
+        whtr,
+        whr,
+        vTaper,
+        chestWaist,
+        deltas: {
+          armFlex: calcDelta("armFlexedL", "armFlexedR"),
+          forearm: calcDelta("forearmL", "forearmR"),
+          thigh: calcDelta("thighL", "thighR"),
+          calf: calcDelta("calfL", "calfR")
+        }
+      };
+    }
+
+    function renderAnalyticsCards() {
+      const a = calculateAnalytics();
+      const units = getUnitLabels();
+
+      const bfEl = document.getElementById("metricBfPct");
+      const lbmSplitEl = document.getElementById("metricLbmSplit");
+      const bfBadge = document.getElementById("bfZoneBadge");
+
+      if (a.bfPct !== null) {
+        bfEl.textContent = `${a.bfPct.toFixed(1)}%`;
+        lbmSplitEl.textContent = `LBM: ${a.lbmDisplay} • Fat: ${a.fatDisplay}`;
+        const athleticCut = state.sex === "male" ? 18 : 25;
+        const fitCut = state.sex === "male" ? 24 : 31;
+        if (a.bfPct <= athleticCut) {
+          bfBadge.textContent = "Athletic";
+          bfBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";
+        } else if (a.bfPct <= fitCut) {
+          bfBadge.textContent = "Fitness";
+          bfBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0";
+        } else {
+          bfBadge.textContent = "Recomp";
+          bfBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0";
+        }
+      } else {
+        bfEl.textContent = "--.-%";
+        lbmSplitEl.textContent = "LBM: -- • Fat: --";
+        bfBadge.textContent = "Pending";
+        bfBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0";
+      }
+
+      const whtrEl = document.getElementById("metricWhtr");
+      const whrEl = document.getElementById("metricWhr");
+      const whtrBadge = document.getElementById("whtrZoneBadge");
+
+      if (a.whtr !== null) {
+        whtrEl.textContent = a.whtr.toFixed(2);
+        if (a.whtr < 0.50) {
+          whtrBadge.textContent = "Lean";
+          whtrBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";
+        } else if (a.whtr < 0.55) {
+          whtrBadge.textContent = "Moderate";
+          whtrBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0";
+        } else {
+          whtrBadge.textContent = "Elevated";
+          whtrBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0";
+        }
+      } else {
+        whtrEl.textContent = "0.--";
+        whtrBadge.textContent = "Pending";
+        whtrBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0";
+      }
+      whrEl.textContent = a.whr !== null ? a.whr.toFixed(2) : "0.--";
+
+      const vTaperEl = document.getElementById("metricVTaper");
+      const cwEl = document.getElementById("metricChestWaist");
+      const vBadge = document.getElementById("vTaperBadge");
+      if (a.vTaper !== null) {
+        vTaperEl.textContent = a.vTaper.toFixed(2);
+        if (a.vTaper >= 1.55) {
+          vBadge.textContent = "Strong";
+          vBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";
+        } else {
+          vBadge.textContent = "Building";
+          vBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0";
+        }
+      } else {
+        vTaperEl.textContent = "-.--";
+        vBadge.textContent = "Ratio";
+        vBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0";
+      }
+      cwEl.textContent = a.chestWaist !== null ? `Chest:Waist ${a.chestWaist.toFixed(2)}` : "Chest:Waist -.--";
+
+      const symGrid = document.getElementById("symmetrySummaryGrid");
+      const symBadge = document.getElementById("symmetryStatusBadge");
+      const pairs = [
+        { label: "Arm Flex", delta: a.deltas.armFlex },
+        { label: "Forearm", delta: a.deltas.forearm },
+        { label: "Thigh", delta: a.deltas.thigh },
+        { label: "Calf", delta: a.deltas.calf }
+      ];
+
+      let flaggedCount = 0;
+      let loggedPairs = 0;
+
+      symGrid.innerHTML = pairs.map(p => {
+        if (p.delta === null) {
+          return `<div class="bg-panel/80 px-2 py-1 rounded border border-zinc-800 text-zinc-500 truncate">${p.label}: --</div>`;
+        }
+        loggedPairs++;
+        const isFlagged = Math.abs(p.delta) > units.symThresh;
+        if (isFlagged) flaggedCount++;
+        const sign = p.delta > 0 ? `+${p.delta}` : `${p.delta}`;
+        const cls = isFlagged
+          ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+          : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300";
+        return `<div class="px-2 py-1 rounded border ${cls} truncate">${p.label}: ${sign}${units.len}</div>`;
+      }).join("");
+
+      if (loggedPairs === 0) {
+        symBadge.textContent = "4 Pairs";
+        symBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0";
+      } else if (flaggedCount > 0) {
+        symBadge.textContent = `${flaggedCount} Flag`;
+        symBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 shrink-0";
+      } else {
+        symBadge.textContent = "Balanced";
+        symBadge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";
+      }
+    }
+
+    // =========================================================================
+    // GATE PROGRESS & UNLOCK STATE RENDERING
+    // =========================================================================
+
+    function getCompletedCount() {
+      let count = 0;
+      REQUIRED_KEYS.forEach(key => {
+        const val = parseFloat(state.metrics[key]);
+        if (!isNaN(val) && val > 0) count++;
+      });
+      return count;
+    }
+
+    function updateGroupCounters() {
+      const countGroup = (keys) => keys.filter(k => {
+        const v = parseFloat(state.metrics[k]);
+        return !isNaN(v) && v > 0;
+      }).length;
+
+      document.getElementById("group1Count").textContent = `${countGroup(["weight", "height", "age", "targetWeight"])} / 4`;
+      document.getElementById("group2Count").textContent = `${countGroup(["neck", "shoulders", "chest"])} / 3`;
+      document.getElementById("group3Count").textContent = `${countGroup(["waist", "navel", "hips"])} / 3`;
+      document.getElementById("group4Count").textContent = `${countGroup(["armRelaxedL", "armRelaxedR", "armFlexedL", "armFlexedR", "forearmL", "forearmR"])} / 6`;
+      document.getElementById("group5Count").textContent = `${countGroup(["thighL", "thighR", "calfL", "calfR"])} / 4`;
+    }
+
+    function updateHeaderNavigation(isEnabled) {
+      const links = [
+        {
+          element: document.getElementById("headerWorkoutLink"),
+          enabledClass: "min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition whitespace-nowrap"
+        },
+        {
+          element: document.getElementById("headerProgressLink"),
+          enabledClass: "min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition whitespace-nowrap"
+        }
+      ];
+      const disabledClass = "min-h-[36px] inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-zinc-900 text-zinc-600 border border-zinc-800 cursor-not-allowed pointer-events-none transition whitespace-nowrap";
+
+      links.forEach(({ element, enabledClass }) => {
+        element.className = isEnabled ? enabledClass : disabledClass;
+        element.setAttribute("aria-disabled", String(!isEnabled));
+        element.tabIndex = isEnabled ? 0 : -1;
+        element.title = isEnabled ? "" : "Complete all 20 baseline measurements to unlock";
+      });
+    }
+
+    function handleHeaderNavigationClick(event) {
+      if (!state.unlocked || getCompletedCount() !== REQUIRED_KEYS.length) {
+        event.preventDefault();
+        showToast("Complete all 20 baseline measurements to unlock workouts and progress.");
+        return false;
+      }
+      return true;
+    }
+
+    function updateGateBanner() {
+      const total = REQUIRED_KEYS.length;
+      const done = getCompletedCount();
+      const remaining = total - done;
+      const pct = Math.round((done / total) * 100);
+      const isReady = done === total;
+      let stateChanged = false;
+
+      if (isReady && !state.unlocked) {
+        state.unlocked = true;
+        stateChanged = true;
+      }
+      if (isReady && ProgramCalendar.ensureStartDate(state)) {
+        stateChanged = true;
+      }
+      if (stateChanged) {
+        saveState();
+      }
+      updateHeaderNavigation(isReady && state.unlocked);
+
+      document.getElementById("gateProgressBar").style.width = `${pct}%`;
+      document.getElementById("gateProgressLabel").textContent = `${pct}%`;
+      const progressTrack = document.getElementById("gateProgressTrack");
+      progressTrack.setAttribute("aria-valuemax", String(total));
+      progressTrack.setAttribute("aria-valuenow", String(done));
+      progressTrack.setAttribute("aria-valuetext", `${pct}% (${done} of ${total} required measurements)`);
+      document.getElementById("mobileGateCount").textContent = `${done} / ${total}`;
+      document.getElementById("mobileGateCount").className = `font-mono text-xs sm:text-sm font-bold tabular-nums ${state.unlocked ? "text-emerald-400" : "text-amber-400"}`;
+      document.getElementById("gatePhaseTag").textContent = state.phase;
+
+      const banner = document.getElementById("gateStatusBanner");
+      const iconBox = document.getElementById("gateLockIconBox");
+      const badge = document.getElementById("gateBadge");
+      const headline = document.getElementById("gateHeadline");
+      const subtext = document.getElementById("gateSubtext");
+      const saveBtn = document.getElementById("saveAndUnlockBtn");
+      const launchLink = document.getElementById("launchRoutineLink");
+      const unlockedPanel = document.getElementById("unlockedRoutinePanel");
+
+      if (state.unlocked && isReady) {
+        banner.className = "bg-surface border border-emerald-500/50 rounded-2xl p-3.5 sm:p-5 transition-all min-w-0";
+        iconBox.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0";
+        iconBox.innerHTML = getGateLockIconMarkup(true);
+
+        badge.className = "text-[10px] sm:text-xs font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35";
+        badge.textContent = `UNLOCKED • ${done} / ${total} METRICS`;
+
+        headline.textContent = "Baseline Complete — Workout Routine Unlocked";
+        subtext.innerHTML = `Saved to your active profile. Tap <strong class="text-emerald-300">Proceed to Workout →</strong> to open <span class="font-mono text-zinc-200">index.html</span>.`;
+
+        saveBtn.className = "min-h-[44px] px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition flex items-center justify-center gap-2";
+        saveBtn.innerHTML = `<span>✓ Baseline Saved</span>`;
+
+        launchLink.className = "gate-unlocked-pulse min-h-[44px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-obsidian border border-emerald-300 transition flex items-center justify-center gap-2";
+        unlockedPanel.classList.remove("hidden");
+      } else {
+        banner.className = "bg-surface border border-amber-500/40 rounded-2xl p-3.5 sm:p-5 transition-all min-w-0";
+        iconBox.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0";
+        iconBox.innerHTML = getGateLockIconMarkup(false);
+
+        badge.className = "text-[10px] sm:text-xs font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        badge.textContent = `LOCKED • ${done} / ${total} METRICS`;
+
+        headline.textContent = `Complete All ${total} Weight & Tape Metrics to Unlock Your Routine`;
+        subtext.innerHTML = `Enter your starting weight, torso, core, and left/right limb measurements below, or tap <strong class="text-zinc-200">"Load Example"</strong> to test immediately.`;
+
+        saveBtn.className = "min-h-[44px] px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition flex items-center justify-center gap-2";
+        saveBtn.innerHTML = `<span>🔒 Remaining Fields (${remaining})</span>`;
+
+        launchLink.className = "min-h-[44px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-zinc-900 text-zinc-500 border border-zinc-800 pointer-events-none transition flex items-center justify-center gap-2";
+        unlockedPanel.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // SNAPSHOT HISTORY & EXPORT / CLIPBOARD
+    // =========================================================================
+
+    function saveCheckInSnapshot(customLabel) {
+      if (getCompletedCount() === 0) {
+        showToast("Enter measurements before saving a snapshot.");
+        return;
+      }
+
+      const selectEl = document.getElementById("snapshotLabelSelect");
+      const label = customLabel ||
+        (selectEl && selectEl.value) ||
+        `Check-In (${ProgramCalendar.formatLongDate(new Date())})`;
+      const analytics = calculateAnalytics();
+      const units = getUnitLabels();
+
+      const snapshot = {
+        id: Date.now(),
+        label,
+        dateStr: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        unit: state.unit,
+        weight: state.metrics.weight || "--",
+        waist: state.metrics.waist || "--",
+        chest: state.metrics.chest || "--",
+        armFlexR: state.metrics.armFlexedR || "--",
+        thighR: state.metrics.thighR || "--",
+        bfPct: analytics.bfPct !== null ? `${analytics.bfPct.toFixed(1)}%` : "--",
+        unitWt: units.wt,
+        unitLen: units.len,
+        rawMetrics: { ...state.metrics }
+      };
+
+      if (editingSnapshotId !== null) {
+        const existingIdx = state.snapshots.findIndex(s => s.id === editingSnapshotId);
+        if (existingIdx < 0) {
+          cancelSnapshotEditing();
+          showToast("This snapshot could not be found.");
+          return;
+        }
+        const existingSnapshot = state.snapshots[existingIdx];
+        snapshot.id = existingSnapshot.id;
+        snapshot.label = existingSnapshot.label;
+        snapshot.dateStr = existingSnapshot.dateStr;
+        state.snapshots[existingIdx] = snapshot;
+        state.unit = snapshotEditOriginalState.unit;
+        state.metrics = { ...snapshotEditOriginalState.metrics };
+        state.unlocked = snapshotEditOriginalState.unlocked;
+        editingSnapshotId = null;
+        snapshotEditOriginalState = null;
+        saveState();
+        syncInputsFromState();
+        updateAllUI();
+        showToast(`Updated: ${snapshot.label}`);
+        return;
+      }
+
+      const existingIdx = state.snapshots.findIndex(s => s.label === label);
+      if (existingIdx >= 0) {
+        state.snapshots[existingIdx] = snapshot;
+      } else {
+        state.snapshots.unshift(snapshot);
+      }
+
+      saveState();
+      renderSnapshots();
+      showToast(`Saved: ${label}`);
+    }
+
+    function deleteSnapshot(id) {
+      if (editingSnapshotId !== null) cancelSnapshotEditing();
+      state.snapshots = state.snapshots.filter(s => s.id !== id);
+      saveState();
+      renderSnapshots();
+      showToast("Snapshot removed.");
+    }
+
+    function editSnapshot(id) {
+      if (editingSnapshotId !== null) cancelSnapshotEditing();
+      const snapshot = state.snapshots.find(s => s.id === id);
+      if (!snapshot || !snapshot.rawMetrics || typeof snapshot.rawMetrics !== "object") {
+        showToast("This snapshot does not contain editable measurements.");
+        return;
+      }
+
+      snapshotEditOriginalState = {
+        unit: state.unit,
+        metrics: { ...state.metrics },
+        unlocked: state.unlocked
+      };
+      editingSnapshotId = id;
+      state.unit = snapshot.unit === "metric" ? "metric" : "imperial";
+      state.metrics = { ...snapshot.rawMetrics };
+      state.unlocked = getCompletedCount() === REQUIRED_KEYS.length;
+      syncInputsFromState();
+      updateAllUI();
+      document.getElementById("input_weight").scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`Editing: ${snapshot.label}`);
+    }
+
+    function cancelSnapshotEditing() {
+      if (editingSnapshotId === null || !snapshotEditOriginalState) return;
+      state.unit = snapshotEditOriginalState.unit;
+      state.metrics = { ...snapshotEditOriginalState.metrics };
+      state.unlocked = snapshotEditOriginalState.unlocked;
+      editingSnapshotId = null;
+      snapshotEditOriginalState = null;
+      syncInputsFromState();
+      updateAllUI();
+      showToast("Snapshot edit canceled.");
+    }
+
+    function updateSnapshotEditUI() {
+      const notice = document.getElementById("snapshotEditNotice");
+      const label = document.getElementById("snapshotEditLabel");
+      const saveButton = document.getElementById("saveSnapshotBtn");
+      const headerSaveButton = document.getElementById("headerSaveSnapshotBtn");
+      const isEditing = editingSnapshotId !== null;
+      const snapshot = isEditing ? state.snapshots.find(s => s.id === editingSnapshotId) : null;
+
+      notice.classList.toggle("hidden", !isEditing);
+      label.textContent = snapshot ? `Editing "${snapshot.label}". Changes will update this saved snapshot.` : "";
+      saveButton.textContent = isEditing ? "Save Changes" : "Save Snapshot";
+      headerSaveButton.textContent = isEditing ? "Save Changes" : "+ Save Snapshot";
+    }
+
+    function restoreSnapshot(id) {
+      if (editingSnapshotId !== null) cancelSnapshotEditing();
+      const snap = state.snapshots.find(s => s.id === id);
+      if (!snap || !snap.rawMetrics) return;
+      state.unit = snap.unit || "imperial";
+      state.metrics = { ...snap.rawMetrics };
+      state.unlocked = getCompletedCount() === REQUIRED_KEYS.length;
+      saveState();
+      syncInputsFromState();
+      updateAllUI();
+      showToast(`Loaded: ${snap.label}`);
+    }
+
+    function renderSnapshots() {
+      const container = document.getElementById("snapshotsList");
+      if (!state.snapshots || state.snapshots.length === 0) {
+        container.innerHTML = `
+          <div class="bg-obsidian/80 border border-zinc-800/90 rounded-xl p-3 text-xs text-zinc-500 text-center">
+            No check-in snapshots yet. Save your <strong class="text-zinc-300">Baseline</strong> once entered.
+          </div>
+        `;
+        updateSnapshotEditUI();
+        return;
+      }
+
+      container.innerHTML = state.snapshots.map(s => `
+        <div class="bg-obsidian/90 border border-zinc-800 rounded-xl p-2.5 sm:p-3 flex flex-col gap-2 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${s.label}</div>
+              <div class="text-[10px] font-mono text-zinc-500">${s.dateStr}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editSnapshot(${s.id})"
+                class="min-h-[32px] px-2.5 py-1 text-[11px] font-mono rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 transition">
+                Edit
+              </button>
+              <button type="button" onclick="restoreSnapshot(${s.id})"
+                class="min-h-[32px] px-2.5 py-1 text-[11px] font-mono rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">
+                Load
+              </button>
+              <button type="button" onclick="deleteSnapshot(${s.id})"
+                class="min-h-[32px] px-2.5 py-1 text-[11px] font-mono rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition">
+                ×
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] font-mono bg-panel/70 rounded-lg p-2 border border-zinc-800/80">
+            <div><span class="text-zinc-500 block">Wt</span><span class="text-zinc-200 font-bold">${s.weight}${s.unitWt}</span></div>
+            <div><span class="text-zinc-500 block">Waist</span><span class="text-zinc-200 font-bold">${s.waist}${s.unitLen}</span></div>
+            <div><span class="text-zinc-500 block">Navy BF</span><span class="text-emerald-400 font-bold">${s.bfPct}</span></div>
+            <div><span class="text-zinc-500 block">Arm/Thigh</span><span class="text-zinc-200 font-bold">${s.armFlexR}/${s.thighR}</span></div>
+          </div>
+        </div>
+      `).join("");
+      updateSnapshotEditUI();
+    }
+
+    function renderProgramDates() {
+      const startDate = ProgramCalendar.getStartDate(state);
+      const rangeElement = document.getElementById("intakeProgramDateRange");
+      const messageElement = document.getElementById("programRangeMessage");
+      const selectElement = document.getElementById("snapshotLabelSelect");
+
+      if (startDate) {
+        const range = ProgramCalendar.formatDateRange(startDate, ProgramCalendar.addDays(startDate, 27));
+        if (rangeElement) rangeElement.textContent = `4-WEEK BLOCK • ${range}`;
+        if (messageElement) {
+          messageElement.innerHTML = `Your four-week training block runs <strong class="text-white">${range}</strong>. Past training days without completed set logs count as missed.`;
+        }
+      } else {
+        if (rangeElement) rangeElement.textContent = "4-WEEK PROGRAM BLOCK";
+        if (messageElement) {
+          messageElement.textContent = "Your four-week block starts on the day you complete all 20 intake measurements.";
+        }
+      }
+
+      if (!selectElement) return;
+      const previousValue = selectElement.value;
+      selectElement.replaceChildren();
+      if (!startDate) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Complete your baseline to date snapshots";
+        selectElement.appendChild(option);
+        return;
+      }
+
+      const checkpoints = [
+        { label: "Baseline", days: 0 },
+        { label: "Week 1 Check-In", days: 6 },
+        { label: "Week 2 Check-In", days: 13 },
+        { label: "Week 3 Check-In", days: 20 },
+        { label: "Week 4 Final", days: 27 }
+      ];
+      const todayKey = ProgramCalendar.formatDateKey(new Date());
+      let currentCheckpointIndex = 0;
+      for (let week = 1; week <= 4; week += 1) {
+        if (todayKey >= ProgramCalendar.formatDateKey(ProgramCalendar.addDays(startDate, (week - 1) * 7))) {
+          currentCheckpointIndex = week;
+        }
+      }
+      let restoredSelection = false;
+      checkpoints.forEach((checkpoint, index) => {
+        const date = ProgramCalendar.addDays(startDate, checkpoint.days);
+        const label = `${checkpoint.label} (${ProgramCalendar.formatLongDate(date)})`;
+        const option = document.createElement("option");
+        option.value = label;
+        option.textContent = label;
+        selectElement.appendChild(option);
+        if (label === previousValue) {
+          selectElement.value = label;
+          restoredSelection = true;
+        }
+        if (!restoredSelection && index === currentCheckpointIndex) {
+          selectElement.value = label;
+        }
+      });
+      if (!restoredSelection && currentCheckpointIndex === 0) {
+        selectElement.value = selectElement.options[0].value;
+      }
+    }
+
+    function copySummaryToClipboard() {
+      const m = state.metrics;
+      const u = getUnitLabels();
+      const a = calculateAnalytics();
+      const startDate = ProgramCalendar.getStartDate(state);
+      const programRange = startDate
+        ? ProgramCalendar.formatDateRange(startDate, ProgramCalendar.addDays(startDate, 27))
+        : "Not started";
+      const summary = [
+        `4-Week Dumbbell Hypertrophy Baseline (${state.phase})`,
+        `Program: ${programRange}`,
+        `Weight: ${m.weight || '--'} ${u.wt} | Target: ${m.targetWeight || '--'} ${u.wt} | Height: ${m.height || '--'} ${u.len} | Age: ${m.age || '--'}`,
+        `Navy BF%: ${a.bfPct !== null ? a.bfPct.toFixed(1) + '%' : '--'} | LBM: ${a.lbmDisplay} | WHtR: ${a.whtr ? a.whtr.toFixed(2) : '--'} | V-Taper: ${a.vTaper ? a.vTaper.toFixed(2) : '--'}`,
+        `Torso: Neck ${m.neck || '--'} | Shoulders ${m.shoulders || '--'} | Chest ${m.chest || '--'} (${u.len})`,
+        `Core: Waist ${m.waist || '--'} | Navel ${m.navel || '--'} | Hips ${m.hips || '--'} (${u.len})`,
+        `Arms (L/R): Relaxed ${m.armRelaxedL || '--'}/${m.armRelaxedR || '--'} | Flexed ${m.armFlexedL || '--'}/${m.armFlexedR || '--'} | Forearm ${m.forearmL || '--'}/${m.forearmR || '--'} (${u.len})`,
+        `Legs (L/R): Thigh ${m.thighL || '--'}/${m.thighR || '--'} | Calf ${m.calfL || '--'}/${m.calfR || '--'} (${u.len})`
+      ].join("\n");
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = summary;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Summary copied to clipboard!");
+      } catch (e) {
+        showToast("Unable to copy summary.");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function exportMeasurementsJson() {
+      const startDate = ProgramCalendar.getStartDate(state);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        program: startDate
+          ? `4-Week Dumbbell Hypertrophy Workspace (${ProgramCalendar.formatDateRange(startDate, ProgramCalendar.addDays(startDate, 27))})`
+          : "4-Week Dumbbell Hypertrophy Workspace (not started)",
+        programStartDate: state.programStartDate,
+        name: state.name,
+        unitSystem: state.unit,
+        sex: state.sex,
+        phase: state.phase,
+        unlocked: state.unlocked,
+        metrics: state.metrics,
+        analytics: calculateAnalytics(),
+        snapshots: state.snapshots
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `baseline-measurements-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported JSON file.");
+    }
+
+    // =========================================================================
+    // SYNC INPUTS & UI MASTER UPDATE
+    // =========================================================================
+
+    function syncInputsFromState() {
+      const units = getUnitLabels();
+
+      const impBtn = document.getElementById("unitImperialBtn");
+      const metBtn = document.getElementById("unitMetricBtn");
+      if (state.unit === "imperial") {
+        impBtn.className = "min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md bg-rose-500 text-white transition";
+        metBtn.className = "min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md text-zinc-400 hover:text-zinc-200 transition";
+      } else {
+        metBtn.className = "min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md bg-rose-500 text-white transition";
+        impBtn.className = "min-h-[36px] sm:min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-mono font-bold rounded-md text-zinc-400 hover:text-zinc-200 transition";
+      }
+
+      document.querySelectorAll(".unit-weight-label").forEach(el => el.textContent = units.wt);
+      document.querySelectorAll(".unit-tape-label").forEach(el => el.textContent = units.len);
+      document.querySelectorAll(".unit-length-label").forEach(el => {
+        el.textContent = state.unit === "imperial" ? "in (66 = 5'6\")" : "cm (167.6)";
+      });
+
+      document.getElementById("select_sex").value = state.sex || "male";
+      document.getElementById("select_phase").value = state.phase || "Recomp / Lean Hypertrophy";
+      document.getElementById("input_name").value = state.name || "";
+
+      REQUIRED_KEYS.forEach(key => {
+        const inputEl = document.getElementById(`input_${key}`);
+        if (!inputEl) return;
+        const val = state.metrics[key];
+        inputEl.value = (val !== undefined && val !== null) ? val : "";
+      });
+    }
+
+    function highlightCompletedInputs() {
+      REQUIRED_KEYS.forEach(key => {
+        const inputEl = document.getElementById(`input_${key}`);
+        if (!inputEl) return;
+        const val = parseFloat(state.metrics[key]);
+        if (!isNaN(val) && val > 0) {
+          inputEl.classList.remove("border-zinc-700");
+          inputEl.classList.add("border-emerald-500/45");
+        } else {
+          inputEl.classList.remove("border-emerald-500/45");
+          inputEl.classList.add("border-zinc-700");
+        }
+      });
+    }
+
+    function updateAllUI() {
+      highlightCompletedInputs();
+      updateGroupCounters();
+      updateGateBanner();
+      renderProgramDates();
+      renderAnalyticsCards();
+      renderAnatomyGuide();
+      renderSnapshots();
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      ProfileStore.ensureActiveProfile();
+      loadState();
+      renderProfileSelector("profileSelector");
+      syncInputsFromState();
+      updateAllUI();
+      initializeMobileGuidePlacement();
+    });
+  </script>
+  <script src="assets/intake-graphics.js"></script>
+</body>
+</html>
